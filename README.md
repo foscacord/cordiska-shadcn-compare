@@ -19,6 +19,12 @@ npm run dev
 2. Premi **Copia prompt** e incollalo nella tua AI (Claude Code, Cursor, Codex…), aperta in questa cartella.
 3. Il codice appare a destra mentre l'AI scrive. **Problemi** raccoglie gli errori da rimandarle.
 
+## Salvati
+
+**Salva** (si accende con un link Figma valido) mette da parte in `saved/` il codice a destra e il link, con il nome del componente: puoi tenerlo o cambiarlo. Dal menu **Salvati** li riapri e segni se sono **Allineati** o **Da fare**. Riaprendo, il codice che avevi a schermo finisce in `saved/.backup/`.
+
+In basso a destra nel riquadro **Codice** c'è **Schermo intero** (si esce con Esc).
+
 ## Design
 
 Dal menu **Design** scegli il tema; **Carica .md** ne aggiunge uno tuo. Resta salvato in `designs/` e viene copiato in `DESIGN.md`, che l'AI legge.
@@ -30,6 +36,6 @@ Il menu **Kit UI Figma** si modifica in `figma.config.json`.
 
 Il link del file Figma da mostrare all'apertura va in `figma.config.json`.
 
-Il visualizzatore gira solo in locale (`npm run dev`): è il server di sviluppo che salva i design.
+Il visualizzatore gira solo in locale (`npm run dev`): è il server di sviluppo che salva design e mockup.
 
 Licenza MIT.

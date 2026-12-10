@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
 
+/* saved copies are not part of the app */
+@source not "../saved";
+
 @custom-variant dark (&:is(.dark *));
 
 /* shadcn/ui default theme (neutral). design-theme.css is imported after and overrides it. */
