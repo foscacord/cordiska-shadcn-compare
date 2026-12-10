@@ -113,6 +113,11 @@ export default function App() {
   const codeProblems = shown ? [...problems, ...generate.job.codeIssues] : [];
   const issues = shown ? [...codeProblems, ...generate.job.issues] : [];
   const running = generate.job.status === "running";
+  // after "Sistema in Figma" the list holds only what is still open: open it, so it is seen
+  const fixed = generate.job.status === "done" && generate.job.kind === "fix" && !generate.job.duplicate;
+  useEffect(() => {
+    if (fixed) setShowProblems(true);
+  }, [fixed]);
 
   // the link is kept aside while the AI works, so a page reload in the meantime does not lose it
   useEffect(() => {
@@ -298,7 +303,7 @@ export default function App() {
             {running ? (
               <button className="btn bad" onClick={() => generate.stop().catch(fail)}>{t("Ferma")}</button>
             ) : (
-              <button className={shown ? "btn again" : "btn primary"} data-tour="genera" disabled={!valid} onClick={start}>{t(shown ? "Rigenera" : "Genera")}</button>
+              <button className="btn primary" data-tour="genera" disabled={!valid || shown} title={shown ? t("Il codice di questo link c'è già: cambia link per generarne un altro") : undefined} onClick={start}>{t("Genera")}</button>
             )}
             <GenerateStatus t={t} job={generate.job} seconds={generate.seconds} />
           </div>
@@ -350,7 +355,12 @@ export default function App() {
             )}
             {shown && showProblems && (
               <div className="problems">
-                {issues.length === 0 ? <p>{t("Nessun problema.")}</p> : (
+                {issues.length === 0 ? (
+                  <>
+                    <p role="status">{t(fixed ? "Tutto sistemato in Figma." : "Nessun problema.")}</p>
+                    {fixed && generate.job.summary && <p className="summary">{generate.job.summary}</p>}
+                  </>
+                ) : (
                   <>
                     {codeProblems.length > 0 && (
                       <section>

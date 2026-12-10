@@ -1,9 +1,9 @@
 // Local-only API (dev server) for "Genera": runs the student's Claude Code, one job at a time.
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { CLAUDE_ARGS, cleanEnv, FIX_ARGS, fixPrompt, generationPrompt, parseFigmaLink, readEvent, REPORT } from "./generate.js";
+import { CLAUDE_ARGS, cleanEnv, FIX_ARGS, fixPrompt, generationPrompt, keepRemaining, parseFigmaLink, readEvent, REPORT } from "./generate.js";
 import { jsonRoute } from "./http.js";
 import { backupMockup } from "./mockups-store.js";
 
@@ -57,6 +57,10 @@ export function generateApi(root) {
       const update = readEvent(line);
       if (update?.step && job.status === "running") job = { ...job, step: update.step };
       if (update?.summary && job.status === "running") job = { ...job, summary: update.summary };
+      // a fix on the frame itself: drop what is solved. On a copy the linked frame has not changed.
+      if (update?.remaining && kind === "fix" && !duplicate && job.status === "running") {
+        writeFileSync(join(root, REPORT), JSON.stringify({ issues: keepRemaining(report(), update.remaining) }, null, 2));
+      }
       if (update?.status) finish(update.status, update.error);
     });
     child.stderr.resume();

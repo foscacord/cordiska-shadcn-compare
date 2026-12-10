@@ -52,8 +52,6 @@ h1 .comtra img { height: 36px; }
 .btn.primary:hover { background: var(--black); }
 .btn.primary:disabled { background: var(--silver); color: var(--black); }
 .btn.ok { background: var(--ok); }
-.btn.again { background: var(--yellow); }
-.btn.again:hover:not(:disabled) { background: var(--black); color: var(--white); }
 .btn.bad { background: var(--bad); }
 .btn input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 :focus-visible, .btn:focus-within { outline: 4px solid var(--blue); outline-offset: 2px; }

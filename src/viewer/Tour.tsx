@@ -10,7 +10,7 @@ const STEPS = [
   { target: "genera", label: "Premi «Genera»", text: "Col plugin aperto in Figma. La barra segna a che punto è." },
   { target: "code", label: "Guarda il risultato", text: "Il codice è a destra: prova telefono, tablet, scuro e schermo intero." },
   { target: "problems", label: "Leggi i problemi", text: "«Problemi» dice cosa non torna." },
-  { target: "problems", label: "Risolvi", text: "Copia «Adeguare in Figma», sistema il frame, poi premi «Rigenera»." },
+  { target: "problems", label: "Risolvi", text: "Premi «Sistema in Figma»: in lista restano solo le differenze ancora aperte." },
   { target: "save", label: "Salva", text: "Dai un nome: lo ritrovi in «Salvati»." },
   { target: "handoff", label: "Fai handoff", text: "Il codice è già copiato: incollalo nel messaggio per gli sviluppatori." },
 ];

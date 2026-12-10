@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { CLAUDE_ARGS, cleanEnv, FIX_ARGS, fixPrompt, generationPrompt, parseFigmaLink, readEvent } from "../server/generate.js";
+import { CLAUDE_ARGS, cleanEnv, FIX_ARGS, fixPrompt, generationPrompt, keepRemaining, parseFigmaLink, readEvent, splitRemaining } from "../server/generate.js";
 
 test("accepts only a Figma frame link", () => {
   assert.equal(parseFigmaLink("https://www.figma.com/design/abc123/Kit?node-id=12-34").nodeId, "12:34");
@@ -64,4 +64,13 @@ test("Figma is changed in place unless a copy is asked for", () => {
   const frame = { url: "https://www.figma.com/design/x?node-id=1-2", nodeId: "1:2" };
   assert.match(fixPrompt(frame, ["a"], "it"), /do not duplicate or move it/);
   assert.match(fixPrompt(frame, ["a"], "it", true), /Duplicate the frame with duplicate_nodes/);
+});
+
+test("after a fix only the open differences stay in the list", () => {
+  assert.deepEqual(splitRemaining("Done.\nREMAINING: 1, 3"), { summary: "Done.", remaining: [1, 3] });
+  assert.deepEqual(splitRemaining("All done.\n**REMAINING: none**").remaining, []);
+  assert.equal(splitRemaining("No such line").remaining, null);
+  const issues = [{ where: "figma", layer: "a" }, { where: "code", layer: "x" }, { where: "figma", layer: "b" }];
+  assert.deepEqual(keepRemaining(issues, [2]).map((i) => i.layer), ["x", "b"]);
+  assert.deepEqual(keepRemaining(issues, []).map((i) => i.layer), ["x"]);
 });

@@ -16,7 +16,7 @@ npm run dev
 ## Uso
 
 1. In Figma: tasto destro sul frame → **Copy link to selection**. Incollalo a sinistra.
-2. Premi **Genera**: il codice appare a destra. È la **fonte della verità**: se Figma dice altro, si adegua Figma.
+2. Premi **Genera** (si riaccende quando cambi link): il codice appare a destra. È la **fonte della verità**: se Figma dice altro, si adegua Figma.
 3. **Problemi** raccoglie gli errori e le differenze da sistemare.
 4. **Fai handoff** apre il codice e lo copia, pronto da mandare agli sviluppatori.
 
@@ -50,7 +50,7 @@ Istruzioni per l'AI: esegui i passi in ordine, tutti dalla cartella che contiene
 
 Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e sotto **Problemi** elenca dove Figma si discosta da shadcn/ui (non sono errori). Il file Figma non viene modificato. Consuma l'uso del tuo piano AI.
 
-Sotto **Problemi**, **Sistema in Figma** apre una finestra: modifica direttamente il frame (consigliato per i componenti) oppure, con **Duplica prima**, lavora su una copia. L'AI può modificare, non cancellare né eseguire comandi; dove lavorare è un'istruzione, quindi controlla il file: Ctrl+Z annulla. Quello che il plugin non sa fare resta a te.
+Sotto **Problemi**, **Sistema in Figma** apre una finestra: modifica direttamente il frame (consigliato per i componenti) oppure, con **Duplica prima**, lavora su una copia. L'AI può modificare, non cancellare né eseguire comandi; dove lavorare è un'istruzione, quindi controlla il file: Ctrl+Z annulla. Quando modifica il frame, sotto **Problemi** restano solo le differenze ancora aperte (lo dice l'AI dopo aver riletto il frame); quello che il plugin non sa fare resta a te.
 
 Ogni volta: apri il file in Figma e avvia il plugin. Si collega da solo.
 
