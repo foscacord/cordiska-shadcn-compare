@@ -16,8 +16,21 @@ npm run dev
 ## Uso
 
 1. In Figma: tasto destro sul frame → **Copy link to selection**. Incollalo a sinistra.
-2. Premi **Copia prompt** e incollalo nella tua AI (Claude Code, Cursor, Codex…), aperta in questa cartella.
-3. Il codice appare a destra mentre l'AI scrive. **Problemi** raccoglie gli errori da rimandarle.
+2. Premi **Genera**: il codice appare a destra. È la **fonte della verità**: se Figma dice altro, si adegua Figma.
+3. **Problemi** raccoglie gli errori e le differenze da sistemare.
+4. **Fai handoff** apre il codice e lo copia, pronto da mandare agli sviluppatori.
+
+Usi un'altra AI (Cursor, Codex…)? Aprila in questa cartella e incollale questo, con il tuo link:
+
+```
+Ricostruisci in codice questo frame Figma: <link del frame>
+
+1. Leggi AGENTS.md e DESIGN.md in questo progetto.
+2. Scrivi il risultato in src/mockup/Mockup.tsx usando i componenti shadcn/ui (se ne manca uno: npx shadcn@latest add <nome>). Nella prima riga scrivi // name: <nome del frame o componente Figma>.
+3. Controlla il visualizzatore aperto nel browser: a sinistra Figma, a destra il tuo codice. Correggi le differenze.
+```
+
+Il codice scritto così compare con **Mostra il codice che c'è già**.
 
 ## Per la tua AI
 

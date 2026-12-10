@@ -12,7 +12,7 @@ const STEPS = [
   { target: "problems", label: "Leggi i problemi", text: "«Problemi» dice cosa non torna." },
   { target: "problems", label: "Risolvi", text: "Copia «Adeguare in Figma», sistema il frame, poi premi «Rigenera»." },
   { target: "save", label: "Salva", text: "Dai un nome: lo ritrovi in «Salvati»." },
-  { target: "prompt", label: "Manda agli sviluppatori", text: "«Copia prompt» e incollalo nel messaggio per loro." },
+  { target: "handoff", label: "Fai handoff", text: "Il codice è già copiato: incollalo nel messaggio per gli sviluppatori." },
 ];
 
 type Box = { top: number; left: number; width: number; height: number };
@@ -64,6 +64,7 @@ export default function Tour({ t, onClose, onDone }: { t: T; onClose: () => void
         <div aria-live="polite">
           <h2>{t(step.label)}</h2>
           <p>{t(step.text)}</p>
+          {last && <p className="note">{t("Questo è un prototipo rudimentale per farvi iniziare a lavorare. Serve anche un collegamento alla documentazione di ogni componente (tipo Storybook), e vale la pena valutare un riquadro per questo anche nella piattaforma.")}</p>}
         </div>
         <div className="actions">
           {index > 0 && <button className="btn" onClick={() => setIndex(index - 1)}>{t("Indietro")}</button>}

@@ -19,8 +19,6 @@
   "Salvato": "Saved",
   "Aperto: {name}": "Opened: {name}",
   "Il codice a destra non è salvato. Apro «{name}» lo stesso? Una copia resta in saved/.backup.": "The code on the right is not saved. Open “{name}” anyway? A copy stays in saved/.backup.",
-  "Copia prompt": "Copy prompt",
-  "Prompt copiato": "Prompt copied",
   "Copia non riuscita": "Copy failed",
   "Non riuscito: controlla che «npm run dev» sia acceso": "That did not work: check that “npm run dev” is running",
   "Link del frame Figma": "Figma frame link",
@@ -111,6 +109,10 @@
   "Risolvi": "Fix",
   "Copia «Adeguare in Figma», sistema il frame, poi premi «Rigenera».": "Copy “Fix in Figma”, adjust the frame, then press “Regenerate”.",
   "Dai un nome: lo ritrovi in «Salvati».": "Give it a name: you find it under “Saved”.",
-  "Manda agli sviluppatori": "Send it to developers",
-  "«Copia prompt» e incollalo nel messaggio per loro.": "“Copy prompt” and paste it into your message to them."
+  "Fai handoff": "Hand off",
+  "Fonte della verità": "Source of truth",
+  "Copia di nuovo": "Copy again",
+  "Codice copiato": "Code copied",
+  "Il codice è già copiato: incollalo nel messaggio per gli sviluppatori.": "The code is already copied: paste it into your message to the developers.",
+  "Questo è un prototipo rudimentale per farvi iniziare a lavorare. Serve anche un collegamento alla documentazione di ogni componente (tipo Storybook), e vale la pena valutare un riquadro per questo anche nella piattaforma.": "This is a rough prototype to get you started. It also needs a link to the documentation of each component (Storybook, for example), and it is worth considering a panel for it in the platform too."
 }

@@ -1,12 +1,13 @@
 // Local-only API (dev server) for the "Salvati" menu.
 import { jsonRoute } from "./http.js";
-import { isUnsaved, listSaved, openMockup, saveMockup, setAligned, suggestName } from "./mockups-store.js";
+import { isUnsaved, listSaved, openMockup, readCode, saveMockup, setAligned, suggestName } from "./mockups-store.js";
 
 export function mockupsApi(root) {
   const state = (figmaUrl = "") => ({
     items: listSaved(root),
     suggestion: suggestName(root, figmaUrl),
     unsaved: isUnsaved(root),
+    code: readCode(root),
   });
 
   return {

@@ -4,7 +4,7 @@ import type { Lang, T } from "./i18n";
 import Menu from "./Menu";
 
 export type SavedItem = { id: string; name: string; figmaUrl: string; design: string; aligned: boolean; savedAt: string };
-export type SavedState = { items: SavedItem[]; suggestion: string; unsaved: boolean; opened?: SavedItem };
+export type SavedState = { items: SavedItem[]; suggestion: string; unsaved: boolean; code: string; opened?: SavedItem };
 
 export function SavedMenu({ t, lang, items, current, onRefresh, onOpen, onAligned }: {
   t: T;

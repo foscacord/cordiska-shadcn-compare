@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { CircleHelp, ClipboardCopy, Download, ExternalLink, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
+import { CircleHelp, Download, ExternalLink, Handshake, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
 import config from "../../figma.config.json";
 import Adapt from "./Adapt";
 import { GenerateStatus, useGenerate } from "./Generate";
+import Handoff from "./Handoff";
 import Help from "./Help";
-import { prompts, translator, type Lang } from "./i18n";
+import { translator, type Lang } from "./i18n";
 import logotype from "./logotype.svg";
 import Menu from "./Menu";
 import { SaveDialog, SavedMenu, type SavedItem, type SavedState } from "./Saved";
@@ -34,6 +35,7 @@ export default function App() {
   const [saving, setSaving] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [help, setHelp] = useState(false);
+  const [handoff, setHandoff] = useState<string | null>(null);
   const [tour, setTour] = useState(false);
   const [toured, setToured] = useState(() => localStorage.getItem("toured") === "1");
   // the link the code on the right was written for: until then that window stays empty
@@ -189,6 +191,9 @@ export default function App() {
   const copy = (text: string, done: string) =>
     navigator.clipboard.writeText(text).then(() => flash(done), () => flash("Copia non riuscita"));
 
+  const handOff = () =>
+    mockups().then((data) => setHandoff(`// Figma: ${url}\n\n${data.code}`)).catch(fail);
+
   return (
     <div className="shell">
       <header className="menubar">
@@ -231,7 +236,7 @@ export default function App() {
           <button className={shown ? "btn ok" : "btn"} data-tour="save" disabled={!shown} onClick={askName}>
             <Save size={18} aria-hidden /> {valid ? t("Salva") : t("Salva: manca il link Figma")}
           </button>
-          <button className="btn" data-tour="prompt" onClick={() => copy(prompts[lang](url), "Prompt copiato")}><ClipboardCopy size={18} aria-hidden /> {t("Copia prompt")}</button>
+          <button className="btn primary" data-tour="handoff" disabled={!shown} onClick={handOff}><Handshake size={18} aria-hidden /> {t("Fai handoff")}</button>
           <button className="btn" aria-label={t("Passa all'inglese")} title={t("Passa all'inglese")} onClick={() => setLang(lang === "it" ? "en" : "it")}>
             <Languages size={18} aria-hidden /> {lang.toUpperCase()}
           </button>
@@ -242,6 +247,7 @@ export default function App() {
       </header>
       {help && <Help t={t} onClose={() => setHelp(false)} onTour={() => { setHelp(false); setTour(true); }} />}
       {tour && <Tour t={t} onClose={endTour} onDone={() => { endTour(); setHelp(true); }} />}
+      {handoff !== null && <Handoff t={t} code={handoff} onClose={() => setHandoff(null)} />}
       {saving !== null && <SaveDialog t={t} initial={saving} items={saved} onSave={save} onClose={() => setSaving(null)} />}
 
       <main className="split">
@@ -283,7 +289,7 @@ export default function App() {
         </section>
 
         <section className={expanded ? "win max" : "win"} data-tour="code" aria-label={t("Codice")} ref={codeWindow}>
-          <div className="win-bar"><h2>{t("Codice")}</h2></div>
+          <div className="win-bar"><h2>{t("Codice")}</h2><span className="chip">{t("Fonte della verità")}</span></div>
           <div className="toolbar">
             <div className="seg" role="group" aria-label={t("Larghezza anteprima")}>
               {WIDTHS.map((w) => (
