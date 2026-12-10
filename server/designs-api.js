@@ -15,7 +15,7 @@ export function designsApi(root) {
   // a design that was removed or renamed falls back to the default
   const active = () => {
     const name = existsSync(stateFile) ? readFileSync(stateFile, "utf8").trim() : "";
-    return list().includes(name) ? name : "shadcn-default";
+    return list().includes(name) ? name : "cordiska";
   };
   const activate = (name) => {
     const markdown = readFileSync(join(dir, `${name}.md`), "utf8");

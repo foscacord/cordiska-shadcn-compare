@@ -18,7 +18,7 @@ function Command({ t, text }: { t: T; text: string }) {
   );
 }
 
-export default function Help({ t, onClose }: { t: T; onClose: () => void }) {
+export default function Help({ t, onClose, onTour }: { t: T; onClose: () => void; onTour: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => ref.current?.showModal(), []);
@@ -44,6 +44,7 @@ export default function Help({ t, onClose }: { t: T; onClose: () => void }) {
         </ol>
       </div>
       <form method="dialog" className="actions">
+        <button type="button" className="btn" onClick={onTour}>{t("Rifai il tutorial")}</button>
         <button className="btn primary">{t("Chiudi")}</button>
       </form>
     </dialog>

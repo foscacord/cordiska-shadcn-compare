@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { CircleHelp, ClipboardCopy, ExternalLink, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
+import { CircleHelp, ClipboardCopy, Download, ExternalLink, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
 import config from "../../figma.config.json";
+import Adapt from "./Adapt";
 import { GenerateStatus, useGenerate } from "./Generate";
 import Help from "./Help";
 import { prompts, translator, type Lang } from "./i18n";
 import logotype from "./logotype.svg";
 import Menu from "./Menu";
 import { SaveDialog, SavedMenu, type SavedItem, type SavedState } from "./Saved";
+import Tour from "./Tour";
 
 const WIDTHS = [
   { label: "Telefono (375)", value: "375px", Icon: Smartphone },
   { label: "Tablet (768)", value: "768px", Icon: Tablet },
   { label: "Computer (pieno)", value: "100%", Icon: Monitor },
 ];
+const ZIP = `https://github.com/foscacord/cordiska-shadcn-compare/archive/refs/tags/v${__VERSION__}.zip`;
 const FIGMA_LINK = /^https:\/\/(www\.)?figma\.com\/(design|file|proto)\//;
 
 export default function App() {
@@ -31,9 +34,14 @@ export default function App() {
   const [saving, setSaving] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [help, setHelp] = useState(false);
+  const [tour, setTour] = useState(false);
+  const [toured, setToured] = useState(() => localStorage.getItem("toured") === "1");
+  // the link the code on the right was written for: until then that window stays empty
+  const [generatedUrl, setGeneratedUrl] = useState(() => localStorage.getItem("generatedUrl") ?? "");
   const preview = useRef<HTMLIFrameElement>(null);
   const codeWindow = useRef<HTMLElement>(null);
   const valid = FIGMA_LINK.test(url);
+  const shown = valid && url === generatedUrl;
 
   useEffect(() => localStorage.setItem("figmaUrl", url), [url]);
   useEffect(() => {
@@ -42,6 +50,7 @@ export default function App() {
     document.title = `${t("Figma vs codice")} · by Cordiska`;
   }, [lang]);
   useEffect(() => localStorage.setItem("savedId", current), [current]);
+  useEffect(() => localStorage.setItem("generatedUrl", generatedUrl), [generatedUrl]);
 
   // the browser can leave fullscreen on its own (Esc): follow it
   useEffect(() => {
@@ -93,8 +102,27 @@ export default function App() {
   const fail = () => flash("Non riuscito: controlla che «npm run dev» sia acceso");
 
   const generate = useGenerate(request, () => preview.current?.contentWindow?.location.reload());
-  const issues = [...problems, ...generate.job.issues];
+  const issues = shown ? [...problems, ...generate.job.issues] : [];
   const running = generate.job.status === "running";
+
+  // the link is kept aside while the AI works, so a page reload in the meantime does not lose it
+  useEffect(() => {
+    const pending = localStorage.getItem("pendingUrl");
+    if (generate.job.status !== "done" || !pending) return;
+    localStorage.removeItem("pendingUrl");
+    setGeneratedUrl(pending);
+  }, [generate.job.status]);
+
+  const start = () => {
+    localStorage.setItem("pendingUrl", url);
+    generate.start(url, lang).catch((e: Error) => flash(e.message));
+  };
+
+  const endTour = () => {
+    setTour(false);
+    setToured(true);
+    localStorage.setItem("toured", "1");
+  };
 
   // on first load, re-apply the saved design so DESIGN.md and the theme match the dropdown
   useEffect(() => {
@@ -129,6 +157,7 @@ export default function App() {
       if (unsaved && !window.confirm(t("Il codice a destra non è salvato. Apro «{name}» lo stesso? Una copia resta in saved/.backup.", { name: item.name }))) return;
       await mockups({ action: "open", id: item.id });
       setUrl(item.figmaUrl);
+      setGeneratedUrl(item.figmaUrl);
       setCurrent(item.id);
       if (item.design !== active && designs.includes(item.design)) await api({ name: item.design });
       preview.current?.contentWindow?.location.reload();
@@ -166,6 +195,7 @@ export default function App() {
         <h1>
           <a href="https://foscacordidonne.webflow.io" target="_blank" rel="noreferrer"><img src={logotype} alt="by Cordiska" /></a>
         </h1>
+        <span data-tour="kit">
         <Menu label={t("Kit UI Figma")}>
           {config.kits.map((k) => (
             <li key={k.url}>
@@ -174,7 +204,8 @@ export default function App() {
           ))}
           <li className="soon">{t("Altri kit")}<span>Coming soon</span></li>
         </Menu>
-        <div className="design-group">
+        </span>
+        <div className="design-group" data-tour="design">
           <select aria-label={t("Design")} title={t("Design")} value={active} onChange={(e) => api({ name: e.target.value }).catch(fail)}>
             {designs.map((d) => <option key={d}>{d}</option>)}
           </select>
@@ -185,6 +216,9 @@ export default function App() {
         </div>
         <div className="end-group">
           <p role="status">{t(notice)}</p>
+          <a className="btn" href={ZIP} aria-label={t("Scarica il progetto")} title={t("Scarica il progetto")}>
+            <Download size={18} aria-hidden /> v{__VERSION__} · {new Date(__RELEASED__).toLocaleDateString(lang, { day: "numeric", month: "short" })}
+          </a>
           <SavedMenu
             t={t}
             lang={lang}
@@ -194,19 +228,20 @@ export default function App() {
             onOpen={open}
             onAligned={(item, aligned) => mockups({ action: "aligned", id: item.id, aligned, figmaUrl: url }).catch(fail)}
           />
-          <button className={valid ? "btn ok" : "btn"} disabled={!valid} onClick={askName}>
+          <button className={shown ? "btn ok" : "btn"} data-tour="save" disabled={!shown} onClick={askName}>
             <Save size={18} aria-hidden /> {valid ? t("Salva") : t("Salva: manca il link Figma")}
           </button>
-          <button className="btn" onClick={() => copy(prompts[lang](url), "Prompt copiato")}><ClipboardCopy size={18} aria-hidden /> {t("Copia prompt")}</button>
+          <button className="btn" data-tour="prompt" onClick={() => copy(prompts[lang](url), "Prompt copiato")}><ClipboardCopy size={18} aria-hidden /> {t("Copia prompt")}</button>
           <button className="btn" aria-label={t("Passa all'inglese")} title={t("Passa all'inglese")} onClick={() => setLang(lang === "it" ? "en" : "it")}>
             <Languages size={18} aria-hidden /> {lang.toUpperCase()}
           </button>
-          <button className="btn icon" aria-label={t("Guida")} title={t("Guida")} onClick={() => setHelp(true)}>
+          <button className={toured ? "btn icon" : "btn icon blink"} aria-label={t("Guida")} title={t("Guida")} onClick={() => (toured ? setHelp(true) : setTour(true))}>
             <CircleHelp size={20} aria-hidden />
           </button>
         </div>
       </header>
-      {help && <Help t={t} onClose={() => setHelp(false)} />}
+      {help && <Help t={t} onClose={() => setHelp(false)} onTour={() => { setHelp(false); setTour(true); }} />}
+      {tour && <Tour t={t} onClose={endTour} onDone={() => { endTour(); setHelp(true); }} />}
       {saving !== null && <SaveDialog t={t} initial={saving} items={saved} onSave={save} onClose={() => setSaving(null)} />}
 
       <main className="split">
@@ -214,6 +249,7 @@ export default function App() {
           <div className="win-bar"><h2>Figma</h2></div>
           <div className="toolbar">
             <input
+              data-tour="link"
               type="url"
               aria-label={t("Link del frame Figma")}
               placeholder={t("Incolla il link del frame Figma")}
@@ -231,7 +267,7 @@ export default function App() {
             {running ? (
               <button className="btn bad" onClick={() => generate.stop().catch(fail)}>{t("Ferma")}</button>
             ) : (
-              <button className="btn primary" disabled={!valid} onClick={() => generate.start(url, lang).catch((e: Error) => flash(e.message))}>{t("Genera")}</button>
+              <button className={shown ? "btn again" : "btn primary"} data-tour="genera" disabled={!valid} onClick={start}>{t(shown ? "Rigenera" : "Genera")}</button>
             )}
             <GenerateStatus t={t} job={generate.job} seconds={generate.seconds} />
           </div>
@@ -246,7 +282,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className={expanded ? "win max" : "win"} aria-label={t("Codice")} ref={codeWindow}>
+        <section className={expanded ? "win max" : "win"} data-tour="code" aria-label={t("Codice")} ref={codeWindow}>
           <div className="win-bar"><h2>{t("Codice")}</h2></div>
           <div className="toolbar">
             <div className="seg" role="group" aria-label={t("Larghezza anteprima")}>
@@ -263,7 +299,9 @@ export default function App() {
               <RotateCw size={20} aria-hidden />
             </button>
             <button
-              className={`btn status ${issues.length ? "bad" : "ok"}`}
+              className={`btn status ${issues.length ? "bad" : shown ? "ok" : ""}`}
+              data-tour="problems"
+              disabled={!shown}
               aria-expanded={showProblems}
               onClick={() => setShowProblems(!showProblems)}
             >
@@ -271,8 +309,15 @@ export default function App() {
             </button>
           </div>
           <div className="stage">
-            <iframe ref={preview} title={t("Il tuo codice")} src="/preview.html" style={{ width }} onLoad={sendTheme} />
-            {showProblems && (
+            {shown ? (
+              <iframe ref={preview} title={t("Il tuo codice")} src="/preview.html" style={{ width }} onLoad={sendTheme} />
+            ) : (
+              <div className="empty">
+                <p>{t(running ? "Sto scrivendo il codice…" : "Qui compare il codice: incolla il link a sinistra e premi «Genera».")}</p>
+                {valid && !running && <button className="btn" onClick={() => setGeneratedUrl(url)}>{t("Mostra il codice che c'è già")}</button>}
+              </div>
+            )}
+            {shown && showProblems && (
               <div className="problems">
                 {issues.length === 0 ? <p>{t("Nessun problema.")}</p> : (
                   <>
@@ -281,14 +326,13 @@ export default function App() {
                         {t("Copia per l'AI")}
                       </button>
                     )}
-                    {[{ title: t("Codice"), list: problems }, { title: t("Differenze con Figma (non sono errori)"), list: generate.job.issues }].map((group) =>
-                      group.list.length > 0 && (
-                        <section key={group.title}>
-                          <h3>{group.title}</h3>
-                          <ul>{group.list.map((p) => <li key={p}>{p}</li>)}</ul>
-                        </section>
-                      ),
+                    {problems.length > 0 && (
+                      <section>
+                        <h3>{t("Codice")}</h3>
+                        <ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul>
+                      </section>
                     )}
+                    {generate.job.issues.length > 0 && <Adapt t={t} items={generate.job.issues} onCopy={(text) => copy(text, "Copiato")} />}
                   </>
                 )}
               </div>

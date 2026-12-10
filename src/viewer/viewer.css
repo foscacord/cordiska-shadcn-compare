@@ -7,6 +7,7 @@
   --ice: #c0e6ff;
   --paper: #f8f8f8;
   --ok: #7fe39a;
+  --yellow: #ffd84d;
   --bad: #ff7468;
   --f-display: "Geist Pixel", Verdana, sans-serif;
   --f-text: "Inter Variable", system-ui, sans-serif;
@@ -49,6 +50,8 @@ h1 img { height: 46px; width: auto; display: block; }
 .btn.primary { background: var(--blue); color: var(--white); }
 .btn.primary:hover { background: var(--black); }
 .btn.ok { background: var(--ok); }
+.btn.again { background: var(--yellow); }
+.btn.again:hover:not(:disabled) { background: var(--black); color: var(--white); }
 .btn.bad { background: var(--bad); }
 .btn input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 :focus-visible, .btn:focus-within { outline: 4px solid var(--blue); outline-offset: 2px; }
@@ -109,6 +112,7 @@ div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabula
 .choices { display: grid; gap: 12px; padding: 16px; }
 .actions { display: flex; justify-content: flex-end; gap: 16px; }
 .stage iframe { width: 100%; height: 100%; flex: none; border: 0; background: var(--white); }
+.empty button { margin-top: 12px; white-space: normal; }
 .empty { align-self: center; max-width: 32ch; margin: 16px; padding: 16px; background: var(--white); border: var(--border); box-shadow: 4px 4px 0 var(--black); }
 .problems { position: absolute; inset: auto 0 0 0; max-height: 50%; overflow: auto; padding: 12px 12px 76px; background: var(--white); border-top: var(--border); }
 .problems ul { list-style: none; margin-top: 8px; }
@@ -119,3 +123,19 @@ div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabula
   .shell { height: auto; min-height: 100dvh; }
   .split { grid-template-columns: 1fr; grid-auto-rows: 80dvh; }
 }
+
+.adapt { border: var(--border); box-shadow: 4px 4px 0 var(--black); }
+.adapt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: var(--border); background: var(--paper); }
+.adapt ul { margin: 0; padding: 0 12px; }
+.adapt li:first-child { border-top: 0; }
+
+/* tutorial */
+.btn.blink { outline: 4px solid var(--blue); outline-offset: 5px; animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { outline-color: transparent; } }
+.spotlight { position: fixed; z-index: 20; outline: 4px solid var(--blue); outline-offset: 4px; box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.5); pointer-events: none; }
+.menu[open] ul { z-index: 22; }
+.tour { position: fixed; z-index: 23; left: 16px; bottom: 16px; width: min(360px, calc(100vw - 32px)); gap: 12px; padding: 12px; }
+.tour-head { display: flex; align-items: center; justify-content: space-between; }
+.tour h2 { font-size: 22px; }
+.tour p { margin-top: 4px; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .btn.blink { animation: none; } }
