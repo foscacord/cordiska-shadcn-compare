@@ -114,5 +114,15 @@
   "Copia di nuovo": "Copy again",
   "Codice copiato": "Code copied",
   "Il codice è già copiato: incollalo nel messaggio per gli sviluppatori.": "The code is already copied: paste it into your message to the developers.",
-  "Questo è un prototipo rudimentale per farvi iniziare a lavorare. Serve anche un collegamento alla documentazione di ogni componente (tipo Storybook), e vale la pena valutare un riquadro per questo anche nella piattaforma.": "This is a rough prototype to get you started. It also needs a link to the documentation of each component (Storybook, for example), and it is worth considering a panel for it in the platform too."
+  "Questo è un prototipo rudimentale per farvi iniziare a lavorare. Serve anche un collegamento alla documentazione di ogni componente (tipo Storybook), e vale la pena valutare un riquadro per questo anche nella piattaforma.": "This is a rough prototype to get you started. It also needs a link to the documentation of each component (Storybook, for example), and it is worth considering a panel for it in the platform too.",
+  "Sistema in Figma": "Fix in Figma",
+  "Fatto: guarda la copia in Figma": "Done: check the copy in Figma",
+  "Non c'è niente da sistemare in Figma": "There is nothing to fix in Figma",
+  "Online si può solo guardare: per provarlo scarica il progetto": "Online you can only look around: download the project to try it",
+  "Sistemo in Figma…": "Fixing in Figma…",
+  "Fatto: guarda il frame in Figma": "Done: check the frame in Figma",
+  "Duplica prima": "Duplicate first",
+  "Lavora su una copia: l'originale resta com'è.": "Works on a copy: the original stays as it is.",
+  "Modifica l'originale, consigliato per i componenti. Ctrl+Z in Figma annulla.": "Changes the original, recommended for components. Ctrl+Z in Figma undoes it.",
+  "Sistema": "Fix"
 }

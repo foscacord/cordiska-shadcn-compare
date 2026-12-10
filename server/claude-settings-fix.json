@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__figma-bridge__list_files",
+      "mcp__figma-bridge__get_metadata",
+      "mcp__figma-bridge__get_node",
+      "mcp__figma-bridge__get_design_context",
+      "mcp__figma-bridge__get_variable_defs",
+      "mcp__figma-bridge__get_styles",
+      "mcp__figma-bridge__get_screenshot",
+      "mcp__figma-bridge__duplicate_nodes",
+      "mcp__figma-bridge__reparent_nodes",
+      "mcp__figma-bridge__set_node_properties",
+      "mcp__figma-bridge__set_solid_fill",
+      "mcp__figma-bridge__apply_paint_style",
+      "mcp__figma-bridge__set_auto_layout",
+      "mcp__figma-bridge__set_text_properties",
+      "mcp__figma-bridge__set_stroke_properties",
+      "mcp__figma-bridge__set_effects"
+    ],
+    "deny": [
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "Task",
+      "Agent",
+      "Edit",
+      "Write",
+      "Read(./.env*)",
+      "mcp__figma-bridge__delete_nodes"
+    ]
+  }
+}

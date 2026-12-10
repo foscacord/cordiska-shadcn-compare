@@ -54,6 +54,7 @@ export function suggestName(root, figmaUrl = "") {
 // what a developer receives: every file of the code on screen, each under its path
 export const readCode = (root) =>
   files(current(root))
+    .filter((f) => !f.endsWith(".json"))
     .map((f) => `// src/mockup/${f.replaceAll("\\", "/")}\n${readFileSync(join(current(root), f), "utf8").trimEnd()}\n`)
     .join("\n");
 

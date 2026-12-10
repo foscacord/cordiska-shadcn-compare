@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { CircleHelp, Download, ExternalLink, Handshake, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
 import config from "../../figma.config.json";
+import comtra from "./comtra.webp";
 import Adapt from "./Adapt";
 import { GenerateStatus, useGenerate } from "./Generate";
+import FixDialog from "./FixDialog";
 import Handoff from "./Handoff";
 import Help from "./Help";
 import { translator, type Lang } from "./i18n";
@@ -22,7 +24,7 @@ const FIGMA_LINK = /^https:\/\/(www\.)?figma\.com\/(design|file|proto)\//;
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("lang") === "en" ? "en" : "it"));
   const t = translator(lang);
-  const [url, setUrl] = useState(() => localStorage.getItem("figmaUrl") ?? config.figmaUrl);
+  const [url, setUrl] = useState(() => localStorage.getItem("figmaUrl") ?? import.meta.env.VITE_DEMO_LINK ?? config.figmaUrl);
   const [designs, setDesigns] = useState<string[]>([]);
   const [active, setActive] = useState("");
   const [notice, setNotice] = useState("");
@@ -36,10 +38,11 @@ export default function App() {
   const [expanded, setExpanded] = useState(false);
   const [help, setHelp] = useState(false);
   const [handoff, setHandoff] = useState<string | null>(null);
+  const [fixing, setFixing] = useState(false);
   const [tour, setTour] = useState(false);
   const [toured, setToured] = useState(() => localStorage.getItem("toured") === "1");
   // the link the code on the right was written for: until then that window stays empty
-  const [generatedUrl, setGeneratedUrl] = useState(() => localStorage.getItem("generatedUrl") ?? "");
+  const [generatedUrl, setGeneratedUrl] = useState(() => localStorage.getItem("generatedUrl") ?? import.meta.env.VITE_DEMO_LINK ?? "");
   const preview = useRef<HTMLIFrameElement>(null);
   const codeWindow = useRef<HTMLElement>(null);
   const valid = FIGMA_LINK.test(url);
@@ -101,10 +104,11 @@ export default function App() {
     setNotice(text);
     setTimeout(() => setNotice(""), 2500);
   };
-  const fail = () => flash("Non riuscito: controlla che «npm run dev» sia acceso");
+  const fail = () => flash(import.meta.env.VITE_DEMO_LINK ? "Online si può solo guardare: per provarlo scarica il progetto" : "Non riuscito: controlla che «npm run dev» sia acceso");
 
   const generate = useGenerate(request, () => preview.current?.contentWindow?.location.reload());
-  const issues = shown ? [...problems, ...generate.job.issues] : [];
+  const codeProblems = shown ? [...problems, ...generate.job.codeIssues] : [];
+  const issues = shown ? [...codeProblems, ...generate.job.issues] : [];
   const running = generate.job.status === "running";
 
   // the link is kept aside while the AI works, so a page reload in the meantime does not lose it
@@ -118,6 +122,10 @@ export default function App() {
   const start = () => {
     localStorage.setItem("pendingUrl", url);
     generate.start(url, lang).catch((e: Error) => flash(e.message));
+  };
+
+  const fix = (duplicate: boolean) => {
+    generate.fix(url, lang, duplicate).catch((e: Error) => flash(e.message));
   };
 
   const endTour = () => {
@@ -199,6 +207,8 @@ export default function App() {
       <header className="menubar">
         <h1>
           <a href="https://foscacordidonne.webflow.io" target="_blank" rel="noreferrer"><img src={logotype} alt="by Cordiska" /></a>
+          <span aria-hidden>×</span>
+          <a className="comtra" href="https://comtra.dev" target="_blank" rel="noreferrer"><img src={comtra} alt="Comtra" /></a>
         </h1>
         <span data-tour="kit">
         <Menu label={t("Kit UI Figma")}>
@@ -247,6 +257,7 @@ export default function App() {
       </header>
       {help && <Help t={t} onClose={() => setHelp(false)} onTour={() => { setHelp(false); setTour(true); }} />}
       {tour && <Tour t={t} onClose={endTour} onDone={() => { endTour(); setHelp(true); }} />}
+      {fixing && <FixDialog t={t} onFix={fix} onClose={() => setFixing(false)} />}
       {handoff !== null && <Handoff t={t} code={handoff} onClose={() => setHandoff(null)} />}
       {saving !== null && <SaveDialog t={t} initial={saving} items={saved} onSave={save} onClose={() => setSaving(null)} />}
 
@@ -278,7 +289,10 @@ export default function App() {
             <GenerateStatus t={t} job={generate.job} seconds={generate.seconds} />
           </div>
           <div className="stage">
-            {valid ? (
+            {valid && url === import.meta.env.VITE_DEMO_LINK ? (
+              // online the file is not public: the frame is shown as a picture
+              <img className="frame" src="/demo-frame.png" alt={t("Mockup Figma")} />
+            ) : valid ? (
               <iframe title={t("Mockup Figma")} src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}`} allowFullScreen />
             ) : (
               <p className="empty">
@@ -327,18 +341,20 @@ export default function App() {
               <div className="problems">
                 {issues.length === 0 ? <p>{t("Nessun problema.")}</p> : (
                   <>
-                    {problems.length > 0 && (
-                      <button className="btn" onClick={() => copy(`${t("Risolvi questi errori:")}\n${problems.join("\n")}`, "Errori copiati")}>
-                        {t("Copia per l'AI")}
-                      </button>
-                    )}
-                    {problems.length > 0 && (
+                    {codeProblems.length > 0 && (
                       <section>
-                        <h3>{t("Codice")}</h3>
-                        <ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul>
+                        <div className="code-head">
+                          <h3>{t("Codice")}</h3>
+                          <button className="btn" onClick={() => copy(`${t("Risolvi questi errori:")}\n${codeProblems.join("\n")}`, "Errori copiati")}>
+                            {t("Copia per l'AI")}
+                          </button>
+                        </div>
+                        <ul>{codeProblems.map((p) => <li key={p}>{p}</li>)}</ul>
                       </section>
                     )}
-                    {generate.job.issues.length > 0 && <Adapt t={t} items={generate.job.issues} onCopy={(text) => copy(text, "Copiato")} />}
+                    {generate.job.issues.length > 0 && (
+                      <Adapt t={t} items={generate.job.issues} summary={generate.job.kind === "fix" ? generate.job.summary : ""} busy={running} onCopy={(text) => copy(text, "Copiato")} onFix={() => setFixing(true)} />
+                    )}
                   </>
                 )}
               </div>

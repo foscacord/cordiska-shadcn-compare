@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { CLAUDE_ARGS, cleanEnv, generationPrompt, parseFigmaLink, readEvent } from "../server/generate.js";
+import { CLAUDE_ARGS, cleanEnv, FIX_ARGS, fixPrompt, generationPrompt, parseFigmaLink, readEvent } from "../server/generate.js";
 
 test("accepts only a Figma frame link", () => {
   assert.equal(parseFigmaLink("https://www.figma.com/design/abc123/Kit?node-id=12-34").nodeId, "12:34");
@@ -29,6 +29,13 @@ test("the AI cannot run commands or edit outside the mockup", () => {
   for (const tool of ["Bash", "PowerShell", "WebFetch"]) assert.ok(deny.includes(tool));
 });
 
+test("fixing Figma cannot delete, run commands or touch files", () => {
+  assert.ok(FIX_ARGS.includes("server/claude-settings-fix.json"));
+  const { allow, deny } = JSON.parse(readFileSync("server/claude-settings-fix.json", "utf8")).permissions;
+  assert.ok(allow.every((rule) => rule.startsWith("mcp__figma-bridge__") && !rule.includes("delete")));
+  for (const tool of ["Bash", "PowerShell", "WebFetch", "Edit", "Write"]) assert.ok(deny.includes(tool));
+});
+
 test("reads progress and the not-connected answer", () => {
   const use = (name) => JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name }] } });
   assert.deepEqual(readEvent(use("mcp__figma-bridge__get_node")), { step: "reading" });
@@ -51,4 +58,10 @@ test("a host session's variables do not reach the AI", () => {
   assert.deepEqual(cleanEnv(own), own);
   assert.deepEqual(cleanEnv({ CLAUDE_AGENT_SDK_VERSION: "1", ANTHROPIC_BASE_URL: "u" }), {});
   assert.deepEqual(Object.keys(cleanEnv({ CLAUDECODE: "1", CLAUDE_CODE_SESSION_ID: "a", ANTHROPIC_BASE_URL: "u", PATH: "p" })), ["PATH"]);
+});
+
+test("Figma is changed in place unless a copy is asked for", () => {
+  const frame = { url: "https://www.figma.com/design/x?node-id=1-2", nodeId: "1:2" };
+  assert.match(fixPrompt(frame, ["a"], "it"), /do not duplicate or move it/);
+  assert.match(fixPrompt(frame, ["a"], "it", true), /Duplicate the frame with duplicate_nodes/);
 });

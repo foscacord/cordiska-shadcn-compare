@@ -17,11 +17,12 @@
 body { font: 600 14px/1.4 var(--f-text); color: var(--black); }
 .shell { height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--white) url("./pattern-grey.svg") 0 0 / 16px 16px; }
 
-.menubar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 6px 16px; background: var(--silver); border-bottom: var(--border); }
+.menubar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 16px; background: var(--silver); border-bottom: var(--border); }
 h1, h2 { font-family: var(--f-display); font-weight: 400; }
-h1 { display: flex; font-size: 22px; }
+h1 { display: flex; align-items: center; gap: 8px; font-size: 22px; }
 h1 a { display: flex; align-items: center; min-height: 44px; }
-h1 img { height: 46px; width: auto; display: block; }
+h1 img { height: 38px; width: auto; display: block; }
+h1 .comtra img { height: 36px; }
 .menu { position: relative; }
 .menu summary { list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -38,7 +39,7 @@ h1 img { height: 46px; width: auto; display: block; }
 .saved button b { overflow-wrap: anywhere; }
 .saved label { display: flex; align-items: center; gap: 8px; min-width: 112px; padding: 0 14px; border-left: 2px solid var(--silver); cursor: pointer; }
 .saved input { width: 20px; height: 20px; accent-color: var(--black); }
-.end-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; margin-left: auto; }
+.end-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-left: auto; }
 
 .btn, select, input[type="url"] { min-height: 44px; font: inherit; color: var(--black); background: var(--white); border: var(--border); border-radius: 0; padding: 0 14px; }
 .btn, select { box-shadow: 4px 4px 0 var(--black); cursor: pointer; }
@@ -112,6 +113,7 @@ div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabula
 .design-group .btn { box-shadow: none; border-left: 0; }
 .choices { display: grid; gap: 12px; padding: 16px; }
 .actions { display: flex; justify-content: flex-end; gap: 16px; }
+.stage .frame { align-self: center; max-width: 92%; max-height: 92%; background: var(--white); }
 .stage iframe { width: 100%; height: 100%; flex: none; border: 0; background: var(--white); }
 .empty button { margin-top: 12px; white-space: normal; }
 .empty { align-self: center; max-width: 32ch; margin: 16px; padding: 16px; background: var(--white); border: var(--border); box-shadow: 4px 4px 0 var(--black); }
@@ -128,6 +130,10 @@ div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabula
 .adapt { border: var(--border); box-shadow: 4px 4px 0 var(--black); }
 .adapt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: var(--border); background: var(--paper); }
 .adapt ul { margin: 0; padding: 0 12px; }
+.adapt-head h3 { margin-right: auto; }
+.adapt-head { flex-wrap: wrap; }
+.summary { white-space: pre-line; padding: 10px 12px; background: var(--ice); border-bottom: var(--border); }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .adapt li:first-child { border-top: 0; }
 
 /* tutorial */
@@ -143,6 +149,16 @@ div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabula
 
 /* the code is the source of truth, not the picture */
 .chip { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; background: var(--white); border: 2px solid var(--black); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+
+/* ask before changing Figma */
+.help.fix { width: min(420px, calc(100vw - 32px)); }
+.fix[open] { display: grid; gap: 12px; }
+.fix p, .fix .switch { margin: 0 16px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; cursor: pointer; }
+.switch input { appearance: none; position: relative; width: 56px; height: 32px; margin: 0; border: var(--border); background: var(--silver); cursor: pointer; }
+.switch input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: var(--black); }
+.switch input:checked { background: var(--blue); }
+.switch input:checked::before { left: 27px; background: var(--white); }
 
 /* handoff */
 .help.handoff { width: min(720px, calc(100vw - 32px)); overflow: hidden; }

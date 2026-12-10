@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { CLAUDE_ARGS, cleanEnv, generationPrompt, parseFigmaLink, readEvent, REPORT } from "./generate.js";
+import { CLAUDE_ARGS, cleanEnv, FIX_ARGS, fixPrompt, generationPrompt, parseFigmaLink, readEvent, REPORT } from "./generate.js";
 import { jsonRoute } from "./http.js";
 import { backupMockup } from "./mockups-store.js";
 
@@ -14,15 +14,19 @@ export function generateApi(root) {
   let job = { status: "idle", step: "", error: "", startedAt: 0 };
   let child = null;
 
-  const issues = () => {
+  // what the designer can change in Figma, apart from what concerns the code
+  const report = () => {
     try {
-      const list = JSON.parse(readFileSync(join(root, REPORT), "utf8")).issues;
-      return list.map((i) => `${i.layer}: ${i.problem} → ${i.choice}`);
+      return JSON.parse(readFileSync(join(root, REPORT), "utf8")).issues;
     } catch {
       return [];
     }
   };
-  const state = () => ({ ...job, issues: issues() });
+  const lines = (list) => list.map((i) => `${i.layer}: ${i.problem} → ${i.choice}`);
+  const state = () => {
+    const all = report();
+    return { ...job, issues: lines(all.filter((i) => i.where !== "code")), codeIssues: lines(all.filter((i) => i.where === "code")) };
+  };
 
   const finish = (status, error = "") => {
     if (job.status === "running") job = { ...job, status, error };
@@ -34,14 +38,17 @@ export function generateApi(root) {
     else child.kill();
   };
 
-  function start(figmaUrl, lang) {
+  function start(kind, figmaUrl, lang, duplicate) {
     if (job.status === "running") throw new Error("Sto già generando");
     const frame = parseFigmaLink(figmaUrl);
-    backupMockup(root);
-    job = { status: "running", step: "starting", error: "", startedAt: Date.now() };
+    const differences = state().issues;
+    if (kind === "fix" && !differences.length) throw new Error("Non c'è niente da sistemare in Figma");
+    if (kind !== "fix") backupMockup(root);
+    const args = kind === "fix" ? FIX_ARGS : CLAUDE_ARGS;
+    job = { status: "running", kind, duplicate, step: "starting", error: "", summary: "", startedAt: Date.now() };
     // on Windows `claude` can be a .cmd file, which needs cmd.exe; the arguments are constants
     const options = { cwd: root, env: cleanEnv(process.env) };
-    child = windows ? spawn("cmd", ["/d", "/c", "claude", ...CLAUDE_ARGS], options) : spawn("claude", CLAUDE_ARGS, options);
+    child = windows ? spawn("cmd", ["/d", "/c", "claude", ...args], options) : spawn("claude", args, options);
     const timer = setTimeout(() => {
       finish("error", "Troppo tempo: ho fermato la generazione");
       kill();
@@ -49,11 +56,12 @@ export function generateApi(root) {
     createInterface({ input: child.stdout }).on("line", (line) => {
       const update = readEvent(line);
       if (update?.step && job.status === "running") job = { ...job, step: update.step };
+      if (update?.summary && job.status === "running") job = { ...job, summary: update.summary };
       if (update?.status) finish(update.status, update.error);
     });
     child.stderr.resume();
     child.stdin.on("error", () => {});
-    child.stdin.end(generationPrompt(frame, lang));
+    child.stdin.end(kind === "fix" ? fixPrompt(frame, differences, lang, duplicate) : generationPrompt(frame, lang));
     const missing = "Non trovo Claude Code: installalo e fai l'accesso";
     child.on("error", () => finish("error", missing));
     child.on("close", () => {
@@ -68,8 +76,8 @@ export function generateApi(root) {
       server.httpServer?.on("close", kill);
       jsonRoute(server, "/api/generate", {
         get: state,
-        post: ({ action, figmaUrl, lang }) => {
-          if (action === "start") start(figmaUrl, lang);
+        post: ({ action, figmaUrl, lang, duplicate }) => {
+          if (action === "start" || action === "fix") start(action, figmaUrl, lang, duplicate === true);
           else if (action === "stop") {
             finish("idle");
             kill();

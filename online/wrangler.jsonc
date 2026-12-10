@@ -1,0 +1,8 @@
+// The look-only version on compare.cordiska.dev. Build it with online/build.sh.
+{
+  "name": "cordiska-compare",
+  "compatibility_date": "2026-11-10",
+  "assets": { "directory": "./site" },
+  "workers_dev": false,
+  "routes": [{ "pattern": "compare.cordiska.dev", "custom_domain": true }]
+}

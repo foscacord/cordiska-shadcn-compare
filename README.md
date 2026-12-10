@@ -50,6 +50,8 @@ Istruzioni per l'AI: esegui i passi in ordine, tutti dalla cartella che contiene
 
 Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e sotto **Problemi** elenca dove Figma si discosta da shadcn/ui (non sono errori). Il file Figma non viene modificato. Consuma l'uso del tuo piano AI.
 
+Sotto **Problemi**, **Sistema in Figma** apre una finestra: modifica direttamente il frame (consigliato per i componenti) oppure, con **Duplica prima**, lavora su una copia. L'AI può modificare, non cancellare né eseguire comandi; dove lavorare è un'istruzione, quindi controlla il file: Ctrl+Z annulla. Quello che il plugin non sa fare resta a te.
+
 Ogni volta: apri il file in Figma e avvia il plugin. Si collega da solo.
 
 **Perché il plugin ponte e non [Figma CLI](https://github.com/silships/figma-cli):** Genera lascia alla tua AI solo leggere Figma e scrivere il mockup. Figma CLI si usa a comandi, quindi andrebbe permesso all'AI di eseguirne sul tuo computer.
