@@ -41,14 +41,14 @@ Istruzioni per l'AI: esegui i passi in ordine, tutti dalla cartella che contiene
 1. Controlla `node --version`: serve 20.19 o più recente. Se manca, chiedi di installarlo da [nodejs.org](https://nodejs.org).
 2. Se il progetto non c'è: `git clone https://github.com/foscacord/cordiska-shadcn-compare.git`, poi entra nella cartella.
 3. `npm install`
-4. `npx shadcn@latest add --all` aggiunge tutti i componenti. Non lanciare `shadcn init`: è già configurato. La libreria è **Radix UI** (se la chiede). Se chiede di sovrascrivere un file, rispondi no.
+4. `npx shadcn@latest add --all` aggiunge tutti i componenti. Non lanciare `shadcn init`: è già configurato. La libreria è **Radix UI** (se la chiede). Se chiede di sovrascrivere un file, rispondi no. Se non puoi rispondere (il comando si ferma a metà ma sembra riuscito), in Git Bash o su macOS lancia `yes n | npx shadcn@latest add --all`. Alla fine in `src/components/ui` devono esserci circa 60 file: se sono molti meno, non è finito.
 5. `claude auth status`: se `loggedIn` è `false`, chiedi alla persona di lanciare `claude auth login` e di accedere dal browser. Non chiederle password o codici. Se `claude` non c'è, serve [Claude Code](https://claude.com/claude-code).
-6. Plugin ponte: chiedi il permesso di scaricare lo zip dalle [release di figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge/releases/latest) e scompattalo. L'importazione la fa la persona in Figma desktop: **Plugins → Development → Import plugin from manifest**, scegliendo il `manifest.json`.
+6. Plugin ponte: chiedi il permesso di scaricare lo zip dalle [release di figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge/releases/latest) e scompattalo, senza cancellare poi la cartella; di' alla persona il percorso del `manifest.json`. L'importazione la fa la persona in Figma desktop: **Plugins → Development → Import plugin from manifest**, scegliendo il `manifest.json`.
 7. `npm run dev`, poi apri l'indirizzo che stampa.
 
 ## Genera
 
-Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e sotto **Problemi** elenca dove Figma si discosta da shadcn/ui (non sono errori). Il file Figma non viene modificato. Consuma l'uso del tuo piano AI.
+Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e sotto **Problemi** elenca dove Figma si discosta da shadcn/ui (non sono errori). Il file Figma non viene modificato. Consuma l'uso del tuo piano AI. La prima volta scarica con `npx` il server del plugin ponte (`@gethopp/figma-mcp-bridge`).
 
 Sotto **Problemi**, **Sistema in Figma** apre una finestra: modifica direttamente il frame (consigliato per i componenti) oppure, con **Duplica prima**, lavora su una copia. L'AI può modificare, non cancellare né eseguire comandi; dove lavorare è un'istruzione, quindi controlla il file: Ctrl+Z annulla. Quando modifica il frame, sotto **Problemi** restano solo le differenze ancora aperte (lo dice l'AI dopo aver riletto il frame); quello che il plugin non sa fare resta a te.
 
