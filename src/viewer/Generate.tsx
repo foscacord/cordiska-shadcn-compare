@@ -88,7 +88,7 @@ export function FixDialog({ t, onChoose, onClose }: { t: T; onChoose: (follow: F
     <dialog ref={ref} className="win save" aria-labelledby="fix-title" onClose={onClose}>
       <div className="win-bar"><h2 id="fix-title">{t("Quale seguo?")}</h2></div>
       <div className="choices">
-        <p>{t("Rigenero il codice con la tua scelta.")}</p>
+        <p>{t("Rigenero il codice con la tua scelta. Il file Figma non viene toccato.")}</p>
         <button autoFocus className="btn primary" onClick={() => onChoose("shadcn")}>{t("Segui shadcn (consigliato)")}</button>
         <button className="btn" onClick={() => onChoose("figma")}>{t("Segui Figma")}</button>
         <button className="btn" onClick={onClose}>{t("Annulla")}</button>

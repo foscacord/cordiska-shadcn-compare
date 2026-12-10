@@ -144,7 +144,7 @@ Estensione per il visualizzatore: è il blocco che cambia i colori dell'anteprim
   --accent-foreground: #2b303a;
   --border: #cecece;
   --input: #cecece;
-  --ring: #f75b00;
+  --ring: #315b88;
 }
 .dark {
   --background: #1b1b1b;
@@ -163,6 +163,6 @@ Estensione per il visualizzatore: è il blocco che cambia i colori dell'anteprim
   --accent-foreground: #2b303a;
   --border: #484646;
   --input: #484646;
-  --ring: #f75b00;
+  --ring: #315b88;
 }
 ```

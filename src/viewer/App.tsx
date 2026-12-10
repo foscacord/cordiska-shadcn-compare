@@ -293,9 +293,9 @@ export default function App() {
                       </button>
                     )}
                     {generate.job.issues.length > 0 && (
-                      <button className="btn primary" disabled={!valid || running} onClick={() => setFixing(true)}>{t("Risolvi differenze Figma")}</button>
+                      <button className="btn primary" disabled={!valid || running} onClick={() => setFixing(true)}>{t("Rigenera il codice")}</button>
                     )}
-                    {[{ title: t("Codice"), list: problems }, { title: "Figma", list: generate.job.issues }].map((group) =>
+                    {[{ title: t("Codice"), list: problems }, { title: t("Differenze con Figma (non sono errori)"), list: generate.job.issues }].map((group) =>
                       group.list.length > 0 && (
                         <section key={group.title}>
                           <h3>{group.title}</h3>

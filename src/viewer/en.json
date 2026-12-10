@@ -31,9 +31,7 @@
   "Questo non è un link di Figma.": "This is not a Figma link.",
   "In Figma: tasto destro sul frame → Copy link to selection, poi incollalo qui sopra.": "In Figma: right-click the frame → Copy link to selection, then paste it above.",
   "Genera": "Generate",
-  "Risolvi differenze Figma": "Fix Figma differences",
   "Quale seguo?": "Which one do I follow?",
-  "Rigenero il codice con la tua scelta.": "I regenerate the code with your choice.",
   "Segui shadcn (consigliato)": "Follow shadcn (recommended)",
   "Segui Figma": "Follow Figma",
   "Ferma": "Stop",
@@ -85,5 +83,11 @@
   "Tasto destro sul frame → Copy link to selection. Incollalo a sinistra.": "Right-click the frame → Copy link to selection. Paste it on the left.",
   "Premi «Genera»: a destra compare il codice.": "Press “Generate”: the code appears on the right.",
   "Chiudi": "Close",
-  "Perché non Figma CLI: col plugin la tua AI legge Figma senza eseguire comandi sul tuo computer.": "Why not Figma CLI: with the plugin your AI reads Figma without running commands on your computer."
+  "Perché non Figma CLI: col plugin la tua AI legge Figma senza eseguire comandi sul tuo computer.": "Why not Figma CLI: with the plugin your AI reads Figma without running commands on your computer.",
+  "Rigenero il codice con la tua scelta. Il file Figma non viene toccato.": "I regenerate the code with your choice. The Figma file is not touched.",
+  "Rigenera il codice": "Regenerate the code",
+  "Differenze con Figma (non sono errori)": "Differences from Figma (not errors)",
+  "Se manca un componente shadcn": "If a shadcn component is missing",
+  "Il progetto ha già shadcn. Per aggiungerli tutti, lancia questo nella cartella del progetto:": "The project already has shadcn. To add them all, run this in the project folder:",
+  "Se chiede la libreria scegli Radix UI. Se chiede di sovrascrivere rispondi no.": "If it asks for the library, pick Radix UI. If it asks to overwrite, answer no."
 }

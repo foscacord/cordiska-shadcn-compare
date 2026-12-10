@@ -23,6 +23,8 @@ npm run dev
 
 Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e segnala sotto **Problemi** dove Figma si discosta da shadcn/ui. Consuma l'uso del tuo piano AI. Si segue sempre shadcn/ui; da **Problemi → Risolvi differenze Figma** puoi scegliere di seguire Figma.
 
+shadcn è già nel progetto. Per tutti i componenti, nella cartella: `npx shadcn@latest add --all` (se chiede la libreria: **Radix UI**; se chiede di sovrascrivere: no).
+
 Gli stessi passi sono nella piattaforma, sotto l'icona **?** in alto a destra.
 
 Serve, una volta sola:
