@@ -1,4 +1,4 @@
-# Cordiska · Figma vs codice
+# Figma vs codice · by Cordiska
 
 Visualizzatore a schermo intero per la masterclass: a sinistra il mockup Figma, a destra il tuo codice shadcn/ui in tempo reale.
 

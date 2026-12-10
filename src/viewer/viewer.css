@@ -8,7 +8,7 @@
   --paper: #f8f8f8;
   --ok: #7fe39a;
   --bad: #ff7468;
-  --f-display: "FK Raster", "Pixelify Sans", Verdana, sans-serif;
+  --f-display: "Geist Pixel", Verdana, sans-serif;
   --f-text: "Inter Variable", system-ui, sans-serif;
   --border: 3px solid var(--black);
 }
@@ -18,7 +18,8 @@ body { font: 600 14px/1.4 var(--f-text); color: var(--black); }
 
 .menubar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 6px 16px; background: var(--silver); border-bottom: var(--border); }
 h1, h2 { font-family: var(--f-display); font-weight: 400; }
-h1 { font-size: 28px; }
+h1 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
+h1 img { height: 40px; width: auto; display: block; }
 .pick { display: flex; align-items: center; gap: 8px; }
 .notice { margin-left: auto; }
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import config from "../../figma.config.json";
+import logo from "./logo.svg";
 
 const WIDTHS = [
   { label: "375", value: "375px" },
@@ -85,7 +86,7 @@ export default function App() {
   return (
     <div className="shell">
       <header className="menubar">
-        <h1>Cordiska</h1>
+        <h1><img src={logo} alt="" />by Cordiska</h1>
         <label className="pick">
           <span>Design</span>
           <select value={active} onChange={(e) => api({ name: e.target.value }).catch(fail)}>
