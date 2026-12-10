@@ -1,3 +1,5 @@
+import "@fontsource-variable/figtree";
+import "@fontsource/libre-bodoni/500.css";
 import { Component, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import Mockup from "@/mockup/Mockup";

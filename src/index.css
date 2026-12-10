@@ -77,6 +77,16 @@
   --color-ring: var(--ring);
 }
 
+/* optional shape tokens of a DESIGN.md; without them shadcn stays as it is */
+[data-slot="button"] {
+  border-radius: var(--button-radius, revert-layer);
+  text-transform: var(--button-transform, revert-layer);
+  font-weight: var(--button-weight, revert-layer);
+}
+[data-slot="card"] {
+  border-radius: var(--card-radius, revert-layer);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
