@@ -162,7 +162,9 @@ export default function App() {
   return (
     <div className="shell">
       <header className="menubar">
-        <h1><img src={logotype} alt="by Cordiska" /></h1>
+        <h1>
+          <a href="https://foscacordidonne.webflow.io" target="_blank" rel="noreferrer"><img src={logotype} alt="by Cordiska" /></a>
+        </h1>
         <Menu label={t("Kit UI Figma")}>
           {config.kits.map((k) => (
             <li key={k.url}>

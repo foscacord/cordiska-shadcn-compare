@@ -19,6 +19,7 @@ body { font: 600 14px/1.4 var(--f-text); color: var(--black); }
 .menubar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 6px 16px; background: var(--silver); border-bottom: var(--border); }
 h1, h2 { font-family: var(--f-display); font-weight: 400; }
 h1 { display: flex; font-size: 22px; }
+h1 a { display: flex; align-items: center; min-height: 44px; }
 h1 img { height: 46px; width: auto; display: block; }
 .menu { position: relative; }
 .menu summary { list-style: none; }
