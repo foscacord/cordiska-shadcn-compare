@@ -19,6 +19,19 @@ npm run dev
 2. Premi **Copia prompt** e incollalo nella tua AI (Claude Code, Cursor, Codex…), aperta in questa cartella.
 3. Il codice appare a destra mentre l'AI scrive. **Problemi** raccoglie gli errori da rimandarle.
 
+## Genera
+
+Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e segnala sotto **Problemi** dove Figma si discosta da shadcn/ui. Consuma l'uso del tuo piano AI.
+
+Serve, una volta sola:
+
+1. Claude Code installato e con l'accesso fatto (`claude`, poi `/login`).
+2. Figma desktop con il plugin [figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge/releases): **Plugins → Development → Import plugin from manifest**.
+
+Poi, ogni volta: apri il file in Figma e avvia il plugin. Si collega da solo.
+
+L'AI può scrivere solo in `src/mockup/` e non può eseguire comandi (`server/claude-settings.json`). Il codice di prima resta in `saved/.backup/`.
+
 ## Salvati
 
 **Salva** (si accende con un link Figma valido) mette da parte in `saved/` il codice a destra e il link, con il nome del componente: puoi tenerlo o cambiarlo. Dal menu **Salvati** li riapri e segni se sono **Allineati** o **Da fare**. Riaprendo, il codice che avevi a schermo finisce in `saved/.backup/`.

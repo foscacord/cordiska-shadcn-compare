@@ -90,14 +90,18 @@ export function setAligned(root, id, aligned) {
   writeMeta(root, id, { ...meta, aligned: aligned === true });
 }
 
+export function backupMockup(root) {
+  const backup = join(store(root), ".backup");
+  rmSync(backup, { recursive: true, force: true });
+  mkdirSync(backup, { recursive: true });
+  cpSync(current(root), backup, { recursive: true });
+}
+
 export function openMockup(root, id) {
   const item = find(root, id);
   const from = join(store(root), id, "code");
   const to = current(root);
-  const backup = join(store(root), ".backup");
-  rmSync(backup, { recursive: true, force: true });
-  mkdirSync(backup, { recursive: true });
-  cpSync(to, backup, { recursive: true });
+  backupMockup(root);
   // copy first, delete after: the preview never sees a missing Mockup.tsx
   cpSync(from, to, { recursive: true });
   const keep = new Set(files(from));

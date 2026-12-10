@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(./src/mockup/**)",
+      "mcp__figma-bridge__list_files",
+      "mcp__figma-bridge__get_metadata",
+      "mcp__figma-bridge__get_node",
+      "mcp__figma-bridge__get_design_context",
+      "mcp__figma-bridge__get_variable_defs",
+      "mcp__figma-bridge__get_styles",
+      "mcp__figma-bridge__get_screenshot"
+    ],
+    "deny": ["Bash", "PowerShell", "WebFetch", "WebSearch", "Task", "Agent", "Read(./.env*)"]
+  }
+}

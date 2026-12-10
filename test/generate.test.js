@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { CLAUDE_ARGS, generationPrompt, parseFigmaLink, readEvent } from "../server/generate.js";
+
+test("accepts only a Figma frame link", () => {
+  assert.equal(parseFigmaLink("https://www.figma.com/design/abc123/Kit?node-id=12-34").nodeId, "12:34");
+  for (const bad of [
+    "https://evil.com/design/abc?node-id=1-2",
+    "https://www.figma.com/design/abc/x?node-id=1-2 --dangerously-skip-permissions",
+    "https://www.figma.com/design/abc/x",
+    "https://www.figma.com/design/abc/x?node-id=1&2",
+  ]) assert.throws(() => parseFigmaLink(bad));
+});
+
+test("the link never reaches the command line", () => {
+  const frame = parseFigmaLink("https://figma.com/design/abc/x?node-id=1-2");
+  assert.ok(generationPrompt(frame, "en").includes(frame.url));
+  assert.ok(CLAUDE_ARGS.every((a) => !a.includes("figma.com") && !a.includes(" ")));
+});
+
+test("the AI cannot run commands or edit outside the mockup", () => {
+  const { allow, deny } = JSON.parse(readFileSync("server/claude-settings.json", "utf8")).permissions;
+  assert.ok(allow.every((rule) => rule === "Edit(./src/mockup/**)" || rule.startsWith("mcp__figma-bridge__")));
+  for (const tool of ["Bash", "PowerShell", "WebFetch"]) assert.ok(deny.includes(tool));
+});
+
+test("reads progress and the not-connected answer", () => {
+  const use = (name) => JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", name }] } });
+  assert.deepEqual(readEvent(use("mcp__figma-bridge__get_node")), { step: "reading" });
+  assert.deepEqual(readEvent(use("Write")), { step: "writing" });
+  assert.equal(readEvent(JSON.stringify({ type: "result", result: "FIGMA_NOT_CONNECTED" })).status, "error");
+  assert.equal(readEvent("not json"), null);
+});
+
+test("every viewer string and server message has an English version", () => {
+  const en = JSON.parse(readFileSync("src/viewer/en.json", "utf8"));
+  const read = (dir) => readdirSync(dir).filter((f) => /\.(tsx|js)$/.test(f)).map((f) => readFileSync(`${dir}/${f}`, "utf8")).join("\n");
+  const viewer = [...read("src/viewer").matchAll(/\b(?:t|flash)\("((?:[^"\\]|\\.)+)"/g)];
+  const server = [...read("server").matchAll(/(?:new Error\(|error: |missing = |finish\("error", )"([^"]+)"/g)];
+  const missing = [...viewer, ...server].map((m) => m[1]).filter((key) => !(key in en));
+  assert.deepEqual(missing, []);
+});

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { Languages, Maximize2, Minimize2 } from "lucide-react";
 import config from "../../figma.config.json";
+import { GenerateStatus, useGenerate } from "./Generate";
+import { prompts, translator, type Lang } from "./i18n";
 import logotype from "./logotype.svg";
 import Menu from "./Menu";
 import { SaveDialog, SavedMenu, type SavedItem, type SavedState } from "./Saved";
@@ -7,19 +10,13 @@ import { SaveDialog, SavedMenu, type SavedItem, type SavedState } from "./Saved"
 const WIDTHS = [
   { label: "375", value: "375px" },
   { label: "768", value: "768px" },
-  { label: "Pieno", value: "100%" },
+  { label: "Pieno", value: "100%" }, // translated when shown
 ];
 const FIGMA_LINK = /^https:\/\/(www\.)?figma\.com\/(design|file|proto)\//;
 
-function buildPrompt(figmaUrl: string) {
-  return `Ricostruisci in codice questo frame Figma: ${figmaUrl || "<incolla il link del frame>"}
-
-1. Leggi AGENTS.md e DESIGN.md in questo progetto.
-2. Scrivi il risultato in src/mockup/Mockup.tsx usando i componenti shadcn/ui (se ne manca uno: npx shadcn@latest add <nome>). Nella prima riga scrivi // name: <nome del frame o componente Figma>.
-3. Controlla il visualizzatore aperto nel browser: a sinistra Figma, a destra il tuo codice. Correggi le differenze.`;
-}
-
 export default function App() {
+  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("lang") === "en" ? "en" : "it"));
+  const t = translator(lang);
   const [url, setUrl] = useState(() => localStorage.getItem("figmaUrl") ?? config.figmaUrl);
   const [designs, setDesigns] = useState<string[]>([]);
   const [active, setActive] = useState("");
@@ -37,6 +34,11 @@ export default function App() {
   const valid = FIGMA_LINK.test(url);
 
   useEffect(() => localStorage.setItem("figmaUrl", url), [url]);
+  useEffect(() => {
+    localStorage.setItem("lang", lang);
+    document.documentElement.lang = lang;
+    document.title = `${t("Figma vs codice")} · by Cordiska`;
+  }, [lang]);
   useEffect(() => localStorage.setItem("savedId", current), [current]);
 
   // the browser can leave fullscreen on its own (Esc): follow it
@@ -88,6 +90,10 @@ export default function App() {
   };
   const fail = () => flash("Non riuscito: controlla che «npm run dev» sia acceso");
 
+  const generate = useGenerate(request, () => preview.current?.contentWindow?.location.reload());
+  const issues = [...problems, ...generate.job.issues];
+  const running = generate.job.status === "running";
+
   // on first load, re-apply the saved design so DESIGN.md and the theme match the dropdown
   useEffect(() => {
     api().then((d) => api({ name: d.active })).catch(fail);
@@ -118,13 +124,13 @@ export default function App() {
   async function open(item: SavedItem) {
     try {
       const { unsaved } = await mockups();
-      if (unsaved && !window.confirm(`Il codice a destra non è salvato. Apro «${item.name}» lo stesso? Una copia resta in saved/.backup.`)) return;
+      if (unsaved && !window.confirm(t("Il codice a destra non è salvato. Apro «{name}» lo stesso? Una copia resta in saved/.backup.", { name: item.name }))) return;
       await mockups({ action: "open", id: item.id });
       setUrl(item.figmaUrl);
       setCurrent(item.id);
       if (item.design !== active && designs.includes(item.design)) await api({ name: item.design });
       preview.current?.contentWindow?.location.reload();
-      flash(`Aperto: ${item.name}`);
+      flash(t("Aperto: {name}", { name: item.name }));
     } catch (error) {
       flash((error as Error).message);
     }
@@ -156,27 +162,29 @@ export default function App() {
     <div className="shell">
       <header className="menubar">
         <h1><img src={logotype} alt="by Cordiska" /></h1>
-        <Menu label="Kit UI Figma">
+        <Menu label={t("Kit UI Figma")}>
           {config.kits.map((k) => (
             <li key={k.url}>
-              <a href={k.url} target="_blank" rel="noreferrer">{k.name}<span>Apri su Figma ↗</span></a>
+              <a href={k.url} target="_blank" rel="noreferrer">{k.name}<span>{t("Apri su Figma ↗")}</span></a>
             </li>
           ))}
-          <li className="soon">Altri kit<span>Coming soon</span></li>
+          <li className="soon">{t("Altri kit")}<span>Coming soon</span></li>
         </Menu>
         <label className="pick">
-          <span>Design</span>
+          <span>{t("Design")}</span>
           <select value={active} onChange={(e) => api({ name: e.target.value }).catch(fail)}>
             {designs.map((d) => <option key={d}>{d}</option>)}
           </select>
         </label>
         <label className="btn">
-          Carica .md
+          {t("Carica .md")}
           <input type="file" accept=".md,text/markdown" onChange={upload} />
         </label>
         <div className="end-group">
-          <p role="status">{notice}</p>
+          <p role="status">{t(notice)}</p>
           <SavedMenu
+            t={t}
+            lang={lang}
             items={saved}
             current={current}
             onRefresh={() => mockups().catch(fail)}
@@ -184,12 +192,15 @@ export default function App() {
             onAligned={(item, aligned) => mockups({ action: "aligned", id: item.id, aligned, figmaUrl: url }).catch(fail)}
           />
           <button className={valid ? "btn ok" : "btn"} disabled={!valid} onClick={askName}>
-            {valid ? "Salva" : "Salva: manca il link Figma"}
+            {valid ? t("Salva") : t("Salva: manca il link Figma")}
           </button>
-          <button className="btn primary" onClick={() => copy(buildPrompt(url), "Prompt copiato")}>Copia prompt</button>
+          <button className="btn" onClick={() => copy(prompts[lang](url), "Prompt copiato")}>{t("Copia prompt")}</button>
+          <button className="btn" aria-label={t("Passa all'inglese")} title={t("Passa all'inglese")} onClick={() => setLang(lang === "it" ? "en" : "it")}>
+            <Languages size={18} aria-hidden /> {lang.toUpperCase()}
+          </button>
         </div>
       </header>
-      {saving !== null && <SaveDialog initial={saving} items={saved} onSave={save} onClose={() => setSaving(null)} />}
+      {saving !== null && <SaveDialog t={t} initial={saving} items={saved} onSave={save} onClose={() => setSaving(null)} />}
 
       <main className="split">
         <section className="win" aria-label="Figma">
@@ -197,58 +208,78 @@ export default function App() {
           <div className="toolbar">
             <input
               type="url"
-              aria-label="Link del frame Figma"
-              placeholder="Incolla il link del frame Figma"
+              aria-label={t("Link del frame Figma")}
+              placeholder={t("Incolla il link del frame Figma")}
               value={url}
               onChange={(e) => setUrl(e.target.value.trim())}
             />
-            <button className="btn" disabled={!valid} onClick={() => copy(url, "Link copiato")}>Copia link</button>
-            {valid && <a className="btn" href={url} target="_blank" rel="noreferrer">Apri</a>}
+            {running ? (
+              <button className="btn bad" onClick={() => generate.stop().catch(fail)}>{t("Ferma")}</button>
+            ) : (
+              <button className="btn primary" disabled={!valid} onClick={() => generate.start(url, lang).catch((e: Error) => flash(e.message))}>{t("Genera")}</button>
+            )}
+            <button className="btn" disabled={!valid} onClick={() => copy(url, "Link copiato")}>{t("Copia link")}</button>
+            {valid && <a className="btn" href={url} target="_blank" rel="noreferrer">{t("Apri")}</a>}
+            <GenerateStatus t={t} job={generate.job} seconds={generate.seconds} />
           </div>
           <div className="stage">
             {valid ? (
-              <iframe title="Mockup Figma" src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}`} allowFullScreen />
+              <iframe title={t("Mockup Figma")} src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}`} allowFullScreen />
             ) : (
               <p className="empty">
-                {url ? "Questo non è un link di Figma." : "In Figma: tasto destro sul frame → Copy link to selection, poi incollalo qui sopra."}
+                {url ? t("Questo non è un link di Figma.") : t("In Figma: tasto destro sul frame → Copy link to selection, poi incollalo qui sopra.")}
               </p>
             )}
           </div>
         </section>
 
-        <section className="win" aria-label="Codice">
-          <div className="win-bar"><h2>Codice</h2></div>
+        <section className="win" aria-label={t("Codice")}>
+          <div className="win-bar"><h2>{t("Codice")}</h2></div>
           <div className="toolbar">
-            <div className="seg" role="group" aria-label="Larghezza anteprima">
+            <div className="seg" role="group" aria-label={t("Larghezza anteprima")}>
               {WIDTHS.map((w) => (
-                <button key={w.value} aria-pressed={width === w.value} onClick={() => setWidth(w.value)}>{w.label}</button>
+                <button key={w.value} aria-pressed={width === w.value} onClick={() => setWidth(w.value)}>{t(w.label)}</button>
               ))}
             </div>
-            <button className="btn" aria-pressed={dark} onClick={() => setDark(!dark)}>Scuro</button>
-            <button className="btn" onClick={() => preview.current?.contentWindow?.location.reload()}>Ricarica</button>
+            <button className="btn" aria-pressed={dark} onClick={() => setDark(!dark)}>{t("Scuro")}</button>
+            <button className="btn" onClick={() => preview.current?.contentWindow?.location.reload()}>{t("Ricarica")}</button>
             <button
-              className={`btn status ${problems.length ? "bad" : "ok"}`}
+              className={`btn status ${issues.length ? "bad" : "ok"}`}
               aria-expanded={showProblems}
               onClick={() => setShowProblems(!showProblems)}
             >
-              Problemi: {problems.length}
+              {t("Problemi: {n}", { n: issues.length })}
             </button>
           </div>
           <div className={expanded ? "stage max" : "stage"} ref={stage}>
-            <iframe ref={preview} title="Il tuo codice" src="/preview.html" style={{ width }} onLoad={sendTheme} />
+            <iframe ref={preview} title={t("Il tuo codice")} src="/preview.html" style={{ width }} onLoad={sendTheme} />
             {showProblems && (
               <div className="problems">
-                {problems.length === 0 ? <p>Nessun problema.</p> : (
+                {issues.length === 0 ? <p>{t("Nessun problema.")}</p> : (
                   <>
-                    <button className="btn" onClick={() => copy(`Risolvi questi errori:\n${problems.join("\n")}`, "Errori copiati")}>
-                      Copia per l'AI
+                    <button className="btn" onClick={() => copy(`${t("Risolvi questi errori:")}\n${issues.join("\n")}`, "Errori copiati")}>
+                      {t("Copia per l'AI")}
                     </button>
-                    <ul>{problems.map((p) => <li key={p}>{p}</li>)}</ul>
+                    {[{ title: t("Codice"), list: problems }, { title: "Figma", list: generate.job.issues }].map((group) =>
+                      group.list.length > 0 && (
+                        <section key={group.title}>
+                          <h3>{group.title}</h3>
+                          <ul>{group.list.map((p) => <li key={p}>{p}</li>)}</ul>
+                        </section>
+                      ),
+                    )}
                   </>
                 )}
               </div>
             )}
-            <button className="btn full" onClick={toggleFullscreen}>{expanded ? "Esci da schermo intero" : "Schermo intero"}</button>
+            <button
+              className="btn full"
+              aria-label={t(expanded ? "Esci da schermo intero" : "Schermo intero")}
+              title={t(expanded ? "Esci da schermo intero" : "Schermo intero")}
+              onClick={toggleFullscreen}
+            >
+              {expanded ? <Minimize2 size={20} aria-hidden /> : <Maximize2 size={20} aria-hidden />}
+            </button>
           </div>
         </section>
       </main>

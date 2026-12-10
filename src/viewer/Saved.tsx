@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import type { Lang, T } from "./i18n";
 import Menu from "./Menu";
 
 export type SavedItem = { id: string; name: string; figmaUrl: string; design: string; aligned: boolean; savedAt: string };
 export type SavedState = { items: SavedItem[]; suggestion: string; unsaved: boolean; opened?: SavedItem };
 
-const day = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "short" });
-
-export function SavedMenu({ items, current, onRefresh, onOpen, onAligned }: {
+export function SavedMenu({ t, lang, items, current, onRefresh, onOpen, onAligned }: {
+  t: T;
+  lang: Lang;
   items: SavedItem[];
   current: string;
   onRefresh: () => void;
@@ -14,9 +15,10 @@ export function SavedMenu({ items, current, onRefresh, onOpen, onAligned }: {
   onAligned: (item: SavedItem, aligned: boolean) => void;
 }) {
   const done = items.filter((i) => i.aligned).length;
+  const day = (iso: string) => new Date(iso).toLocaleDateString(lang === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "short" });
   return (
-    <Menu end onOpen={onRefresh} label={items.length ? `Salvati: ${items.length} · ${done} allineati` : "Salvati: 0"}>
-      {items.length === 0 && <li className="soon">Ancora niente: salva il primo</li>}
+    <Menu end onOpen={onRefresh} label={items.length ? t("Salvati: {n} · {done} allineati", { n: items.length, done }) : t("Salvati: 0")}>
+      {items.length === 0 && <li className="soon">{t("Ancora niente: salva il primo")}</li>}
       {items.map((item) => (
         <li key={item.id} className="saved">
           <button aria-current={item.id === current || undefined} onClick={() => onOpen(item)}>
@@ -24,8 +26,8 @@ export function SavedMenu({ items, current, onRefresh, onOpen, onAligned }: {
             <span>{item.design} · {day(item.savedAt)}</span>
           </button>
           <label>
-            <input type="checkbox" checked={item.aligned} aria-label={`Allineato: ${item.name}`} onChange={(e) => onAligned(item, e.target.checked)} />
-            {item.aligned ? "Allineato" : "Da fare"}
+            <input type="checkbox" checked={item.aligned} aria-label={`${t("Allineato")}: ${item.name}`} onChange={(e) => onAligned(item, e.target.checked)} />
+            {item.aligned ? t("Allineato") : t("Da fare")}
           </label>
         </li>
       ))}
@@ -33,7 +35,8 @@ export function SavedMenu({ items, current, onRefresh, onOpen, onAligned }: {
   );
 }
 
-export function SaveDialog({ initial, items, onSave, onClose }: {
+export function SaveDialog({ t, initial, items, onSave, onClose }: {
+  t: T;
   initial: string;
   items: SavedItem[];
   onSave: (name: string) => Promise<void>;
@@ -48,7 +51,7 @@ export function SaveDialog({ initial, items, onSave, onClose }: {
 
   return (
     <dialog ref={ref} className="win save" aria-labelledby="save-title" onClose={onClose}>
-      <div className="win-bar"><h2 id="save-title">Salva mockup</h2></div>
+      <div className="win-bar"><h2 id="save-title">{t("Salva mockup")}</h2></div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -56,13 +59,13 @@ export function SaveDialog({ initial, items, onSave, onClose }: {
         }}
       >
         <label>
-          Nome del componente
+          {t("Nome del componente")}
           <input autoFocus required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} onFocus={(e) => e.target.select()} />
         </label>
-        <p role="alert">{error}</p>
+        <p role="alert">{t(error)}</p>
         <div className="actions">
-          <button type="button" className="btn" onClick={onClose}>Annulla</button>
-          <button type="submit" className="btn primary">{exists ? "Aggiorna" : "Salva"}</button>
+          <button type="button" className="btn" onClick={onClose}>{t("Annulla")}</button>
+          <button type="submit" className="btn primary">{exists ? t("Aggiorna") : t("Salva")}</button>
         </div>
       </form>
     </dialog>

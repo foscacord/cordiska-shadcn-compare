@@ -2,4 +2,5 @@ node_modules
 dist
 designs/.active
 saved/.backup/
+src/mockup/figma-report.json
 .env*
