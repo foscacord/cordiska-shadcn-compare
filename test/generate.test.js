@@ -19,6 +19,12 @@ test("the link never reaches the command line", () => {
   assert.ok(CLAUDE_ARGS.every((a) => !a.includes("figma.com") && !a.includes(" ")));
 });
 
+test("shadcn wins unless Figma is explicitly chosen", () => {
+  const frame = parseFigmaLink("https://figma.com/design/abc/x?node-id=1-2");
+  for (const follow of [undefined, "boh"]) assert.match(generationPrompt(frame, "it", follow), /follow shadcn/);
+  assert.match(generationPrompt(frame, "it", "figma"), /FOLLOW FIGMA/);
+});
+
 test("the AI cannot run commands or edit outside the mockup", () => {
   const { allow, deny } = JSON.parse(readFileSync("server/claude-settings.json", "utf8")).permissions;
   assert.ok(allow.every((rule) => rule === "Edit(./src/mockup/**)" || rule.startsWith("mcp__figma-bridge__")));

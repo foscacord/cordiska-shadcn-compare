@@ -34,7 +34,7 @@ export function generateApi(root) {
     else child.kill();
   };
 
-  function start(figmaUrl, lang) {
+  function start(figmaUrl, lang, follow) {
     if (job.status === "running") throw new Error("Sto già generando");
     const frame = parseFigmaLink(figmaUrl);
     backupMockup(root);
@@ -52,7 +52,7 @@ export function generateApi(root) {
     });
     child.stderr.resume();
     child.stdin.on("error", () => {});
-    child.stdin.end(generationPrompt(frame, lang));
+    child.stdin.end(generationPrompt(frame, lang, follow));
     const missing = "Non trovo Claude Code: installalo e fai l'accesso";
     child.on("error", () => finish("error", missing));
     child.on("close", () => {
@@ -67,8 +67,8 @@ export function generateApi(root) {
       server.httpServer?.on("close", kill);
       jsonRoute(server, "/api/generate", {
         get: state,
-        post: ({ action, figmaUrl, lang }) => {
-          if (action === "start") start(figmaUrl, lang);
+        post: ({ action, figmaUrl, lang, follow }) => {
+          if (action === "start") start(figmaUrl, lang, follow);
           else if (action === "stop") {
             finish("idle");
             kill();

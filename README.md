@@ -21,7 +21,7 @@ npm run dev
 
 ## Genera
 
-Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e segnala sotto **Problemi** dove Figma si discosta da shadcn/ui. Consuma l'uso del tuo piano AI.
+Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e segnala sotto **Problemi** dove Figma si discosta da shadcn/ui. Consuma l'uso del tuo piano AI. Si segue sempre shadcn/ui; da **Problemi → Risolvi differenze Figma** puoi scegliere di seguire Figma.
 
 Serve, una volta sola:
 

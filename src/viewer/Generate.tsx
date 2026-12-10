@@ -4,6 +4,7 @@ import type { Lang, T } from "./i18n";
 export type Job = { status: "idle" | "running" | "done" | "error"; step: string; error: string; startedAt: number; issues: string[] };
 
 const STEPS: Record<string, string> = { reading: "Leggo Figma…", writing: "Scrivo il codice…" };
+export type Follow = "shadcn" | "figma";
 const IDLE: Job = { status: "idle", step: "", error: "", startedAt: 0, issues: [] };
 
 // Follows the generation job; the server is asked only while one is running.
@@ -38,9 +39,9 @@ export function useGenerate(request: (path: string, body?: object) => Promise<Jo
   return {
     job,
     seconds,
-    start: (figmaUrl: string, lang: Lang) => {
+    start: (figmaUrl: string, lang: Lang, follow: Follow = "shadcn") => {
       setSeconds(0);
-      return call({ action: "start", figmaUrl, lang });
+      return call({ action: "start", figmaUrl, lang, follow });
     },
     stop: () => call({ action: "stop" }),
   };
@@ -51,4 +52,22 @@ export function GenerateStatus({ t, job, seconds }: { t: T; job: Job; seconds: n
   if (job.status === "error") return <p className="job failed" role="alert">{t(job.error)}</p>;
   if (job.status === "done") return <p className="job" role="status">{t("Codice generato")}</p>;
   return null;
+}
+
+// shadcn is the default everywhere; copying Figma is only ever an explicit choice
+export function FixDialog({ t, onChoose, onClose }: { t: T; onChoose: (follow: Follow) => void; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => ref.current?.showModal(), []);
+
+  return (
+    <dialog ref={ref} className="win save" aria-labelledby="fix-title" onClose={onClose}>
+      <div className="win-bar"><h2 id="fix-title">{t("Quale seguo?")}</h2></div>
+      <div className="choices">
+        <p>{t("Rigenero il codice con la tua scelta.")}</p>
+        <button autoFocus className="btn primary" onClick={() => onChoose("shadcn")}>{t("Segui shadcn (consigliato)")}</button>
+        <button className="btn" onClick={() => onChoose("figma")}>{t("Segui Figma")}</button>
+        <button className="btn" onClick={onClose}>{t("Annulla")}</button>
+      </div>
+    </dialog>
+  );
 }

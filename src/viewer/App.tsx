@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Languages, Maximize2, Minimize2 } from "lucide-react";
 import config from "../../figma.config.json";
-import { GenerateStatus, useGenerate } from "./Generate";
+import { FixDialog, GenerateStatus, useGenerate } from "./Generate";
 import { prompts, translator, type Lang } from "./i18n";
 import logotype from "./logotype.svg";
 import Menu from "./Menu";
@@ -27,6 +27,7 @@ export default function App() {
   const [dark, setDark] = useState(false);
   const [saved, setSaved] = useState<SavedItem[]>([]);
   const [current, setCurrent] = useState(() => localStorage.getItem("savedId") ?? "");
+  const [fixing, setFixing] = useState(false);
   const [saving, setSaving] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const preview = useRef<HTMLIFrameElement>(null);
@@ -170,16 +171,15 @@ export default function App() {
           ))}
           <li className="soon">{t("Altri kit")}<span>Coming soon</span></li>
         </Menu>
-        <label className="pick">
-          <span>{t("Design")}</span>
-          <select value={active} onChange={(e) => api({ name: e.target.value }).catch(fail)}>
+        <div className="design-group">
+          <select aria-label={t("Design")} title={t("Design")} value={active} onChange={(e) => api({ name: e.target.value }).catch(fail)}>
             {designs.map((d) => <option key={d}>{d}</option>)}
           </select>
-        </label>
-        <label className="btn">
-          {t("Carica .md")}
-          <input type="file" accept=".md,text/markdown" onChange={upload} />
-        </label>
+          <label className="btn primary">
+            {t("Carica .md")}
+            <input type="file" accept=".md,text/markdown" onChange={upload} />
+          </label>
+        </div>
         <div className="end-group">
           <p role="status">{t(notice)}</p>
           <SavedMenu
@@ -200,6 +200,16 @@ export default function App() {
           </button>
         </div>
       </header>
+      {fixing && (
+        <FixDialog
+          t={t}
+          onClose={() => setFixing(false)}
+          onChoose={(follow) => {
+            setFixing(false);
+            generate.start(url, lang, follow).catch((e: Error) => flash(e.message));
+          }}
+        />
+      )}
       {saving !== null && <SaveDialog t={t} initial={saving} items={saved} onSave={save} onClose={() => setSaving(null)} />}
 
       <main className="split">
@@ -257,9 +267,14 @@ export default function App() {
               <div className="problems">
                 {issues.length === 0 ? <p>{t("Nessun problema.")}</p> : (
                   <>
-                    <button className="btn" onClick={() => copy(`${t("Risolvi questi errori:")}\n${issues.join("\n")}`, "Errori copiati")}>
-                      {t("Copia per l'AI")}
-                    </button>
+                    {problems.length > 0 && (
+                      <button className="btn" onClick={() => copy(`${t("Risolvi questi errori:")}\n${problems.join("\n")}`, "Errori copiati")}>
+                        {t("Copia per l'AI")}
+                      </button>
+                    )}
+                    {generate.job.issues.length > 0 && (
+                      <button className="btn primary" disabled={!valid || running} onClick={() => setFixing(true)}>{t("Risolvi differenze Figma")}</button>
+                    )}
                     {[{ title: t("Codice"), list: problems }, { title: "Figma", list: generate.job.issues }].map((group) =>
                       group.list.length > 0 && (
                         <section key={group.title}>
