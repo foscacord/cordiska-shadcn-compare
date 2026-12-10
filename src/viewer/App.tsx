@@ -290,10 +290,7 @@ export default function App() {
             <GenerateStatus t={t} job={generate.job} seconds={generate.seconds} />
           </div>
           <div className="stage">
-            {valid && url === import.meta.env.VITE_DEMO_LINK ? (
-              // online the file is not public: the frame is shown as a picture
-              <img className="frame" src="/demo-frame.png" alt={t("Mockup Figma")} />
-            ) : valid ? (
+            {valid ? (
               <iframe title={t("Mockup Figma")} src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}`} allowFullScreen />
             ) : (
               <p className="empty">

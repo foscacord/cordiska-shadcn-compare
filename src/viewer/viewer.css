@@ -113,7 +113,6 @@ div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabula
 .design-group .btn { box-shadow: none; border-left: 0; }
 .choices { display: grid; gap: 12px; padding: 16px; }
 .actions { display: flex; justify-content: flex-end; gap: 16px; }
-.stage .frame { align-self: center; max-width: 92%; max-height: 92%; background: var(--white); }
 .stage iframe { width: 100%; height: 100%; flex: none; border: 0; background: var(--white); }
 .empty button { margin-top: 12px; white-space: normal; }
 .empty { align-self: center; max-width: 32ch; margin: 16px; padding: 16px; background: var(--white); border: var(--border); box-shadow: 4px 4px 0 var(--black); }
