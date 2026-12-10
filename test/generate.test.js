@@ -51,5 +51,6 @@ test("every viewer string and server message has an English version", () => {
 test("a host session's variables do not reach the AI", () => {
   const own = { ANTHROPIC_API_KEY: "x", CLAUDE_CODE_USE_BEDROCK: "1" };
   assert.deepEqual(cleanEnv(own), own);
+  assert.deepEqual(cleanEnv({ CLAUDE_AGENT_SDK_VERSION: "1", ANTHROPIC_BASE_URL: "u" }), {});
   assert.deepEqual(Object.keys(cleanEnv({ CLAUDECODE: "1", CLAUDE_CODE_SESSION_ID: "a", ANTHROPIC_BASE_URL: "u", PATH: "p" })), ["PATH"]);
 });

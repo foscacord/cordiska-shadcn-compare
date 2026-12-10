@@ -67,6 +67,6 @@ export function readEvent(line) {
 // Started from inside a Claude Code session, the server inherits that session's variables and the
 // new CLI looks for a sign-in only its host can refresh: drop them, so it uses the student's own.
 export function cleanEnv(env) {
-  if (!env.CLAUDECODE) return env;
+  if (!env.CLAUDECODE && !env.CLAUDE_AGENT_SDK_VERSION) return env;
   return Object.fromEntries(Object.entries(env).filter(([key]) => !/^(CLAUDECODE$|CLAUDE_CODE_|CLAUDE_AGENT_|ANTHROPIC_BASE_URL$)/.test(key)));
 }
