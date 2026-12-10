@@ -47,8 +47,33 @@ export function useGenerate(request: (path: string, body?: object) => Promise<Jo
   };
 }
 
+// The AI reports phases, not percentages: each phase has its own stretch of the bar, which the fill
+// approaches with time and never completes until the next phase really starts.
+const PHASES: Record<string, [from: number, to: number]> = { starting: [0.02, 0.25], reading: [0.25, 0.65], writing: [0.65, 0.95] };
+
+function Progress({ label, step, seconds }: { label: string; step: string; seconds: number }) {
+  const phase = useRef({ step, since: seconds });
+  if (phase.current.step !== step) phase.current = { step, since: seconds };
+  const [from, to] = PHASES[step] ?? PHASES.starting;
+  const filled = from + (to - from) * (1 - Math.exp(-Math.max(0, seconds - phase.current.since) / 45));
+  return (
+    <div className="bar" role="progressbar" aria-label={label}>
+      <span style={{ transform: `scaleX(${filled})` }} />
+    </div>
+  );
+}
+
 export function GenerateStatus({ t, job, seconds }: { t: T; job: Job; seconds: number }) {
-  if (job.status === "running") return <p className="job" role="status">{t(STEPS[job.step] ?? "Avvio la tua AI…")} {seconds}s</p>;
+  if (job.status === "running") {
+    const label = t(STEPS[job.step] ?? "Avvio la tua AI…");
+    return (
+      <div className="job">
+        <p role="status">{label}</p>
+        <Progress label={label} step={job.step} seconds={seconds} />
+        <span aria-hidden>{seconds}s</span>
+      </div>
+    );
+  }
   if (job.status === "error") return <p className="job failed" role="alert">{t(job.error)}</p>;
   if (job.status === "done") return <p className="job" role="status">{t("Codice generato")}</p>;
   return null;

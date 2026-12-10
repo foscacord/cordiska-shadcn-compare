@@ -93,6 +93,11 @@ h1 img { height: 46px; width: auto; display: block; }
 .btn svg { flex: none; }
 .btn { gap: 6px; }
 .job { flex-basis: 100%; }
+div.job { display: flex; align-items: center; gap: 12px; }
+div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 20px; border: var(--border); background: var(--white); overflow: hidden; }
+.bar span { display: block; height: 100%; transform-origin: left; transition: transform 1.5s linear; background: repeating-linear-gradient(-45deg, var(--blue) 0 6px, var(--black) 6px 9px); }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
 .job.failed { background: var(--bad); border: var(--border); padding: 6px 10px; }
 .problems section { margin-top: 12px; }
 .design-group { display: flex; box-shadow: 4px 4px 0 var(--black); }
