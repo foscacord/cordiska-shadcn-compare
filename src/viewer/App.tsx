@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { CircleHelp, Download, ExternalLink, Handshake, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
+import { Check, CircleHelp, Download, ExternalLink, Handshake, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
 import config from "../../figma.config.json";
 import comtra from "./comtra.webp";
 import Adapt from "./Adapt";
@@ -27,7 +27,8 @@ export default function App() {
   const [url, setUrl] = useState(() => localStorage.getItem("figmaUrl") ?? import.meta.env.VITE_DEMO_LINK ?? config.figmaUrl);
   const [designs, setDesigns] = useState<string[]>([]);
   const [active, setActive] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<{ text: string; ok: boolean } | null>(null);
+  const noticeTimer = useRef<number>(undefined);
   const [problems, setProblems] = useState<string[]>([]);
   const [showProblems, setShowProblems] = useState(false);
   const [width, setWidth] = useState("100%");
@@ -100,9 +101,11 @@ export default function App() {
     return data;
   }
 
-  const flash = (text: string) => {
-    setNotice(text);
-    setTimeout(() => setNotice(""), 2500);
+  // a timed box bottom right: green when it worked, red when it did not
+  const flash = (text: string, ok = false) => {
+    clearTimeout(noticeTimer.current);
+    setNotice({ text, ok });
+    noticeTimer.current = window.setTimeout(() => setNotice(null), 4000);
   };
   const fail = () => flash(import.meta.env.VITE_DEMO_LINK ? "Online si può solo guardare: per provarlo scarica il progetto" : "Non riuscito: controlla che «npm run dev» sia acceso");
 
@@ -158,7 +161,7 @@ export default function App() {
     const item = data.items.find((i) => i.name.toLowerCase() === name.trim().toLowerCase());
     setCurrent(item?.id ?? "");
     setSaving(null);
-    flash("Salvato");
+    flash("Salvato", true);
   }
 
   async function open(item: SavedItem) {
@@ -171,7 +174,7 @@ export default function App() {
       setCurrent(item.id);
       if (item.design !== active && designs.includes(item.design)) await api({ name: item.design });
       preview.current?.contentWindow?.location.reload();
-      flash(t("Aperto: {name}", { name: item.name }));
+      flash(t("Aperto: {name}", { name: item.name }), true);
     } catch (error) {
       flash((error as Error).message);
     }
@@ -190,14 +193,14 @@ export default function App() {
     if (!file) return;
     try {
       await api({ name: file.name, content: await file.text() });
-      flash("Design salvato");
+      flash("Design salvato", true);
     } catch (error) {
       flash((error as Error).message);
     }
   }
 
   const copy = (text: string, done: string) =>
-    navigator.clipboard.writeText(text).then(() => flash(done), () => flash("Copia non riuscita"));
+    navigator.clipboard.writeText(text).then(() => flash(done, true), () => flash("Copia non riuscita"));
 
   const handOff = () =>
     mockups().then((data) => setHandoff(`// Figma: ${url}\n\n${data.code}`)).catch(fail);
@@ -230,7 +233,6 @@ export default function App() {
           </label>
         </div>
         <div className="end-group">
-          <p role="status">{t(notice)}</p>
           <a className="btn" href={ZIP} aria-label={t("Scarica il progetto")} title={t("Scarica il progetto")}>
             <Download size={18} aria-hidden />
             <span className="download">
@@ -259,6 +261,14 @@ export default function App() {
           </button>
         </div>
       </header>
+      <div role="status">
+        {notice && (
+          <p className={notice.ok ? "toast" : "toast failed"}>
+            {notice.ok ? <Check size={20} aria-hidden /> : <TriangleAlert size={20} aria-hidden />}
+            {t(notice.text)}
+          </p>
+        )}
+      </div>
       {help && <Help t={t} onClose={() => setHelp(false)} onTour={() => { setHelp(false); setTour(true); }} />}
       {tour && <Tour t={t} onClose={endTour} onDone={() => { endTour(); setHelp(true); }} />}
       {fixing && <FixDialog t={t} onFix={fix} onClose={() => setFixing(false)} />}

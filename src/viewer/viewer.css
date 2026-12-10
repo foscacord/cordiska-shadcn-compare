@@ -40,9 +40,6 @@ h1 .comtra img { height: 36px; }
 .saved label { display: flex; align-items: center; gap: 8px; min-width: 112px; padding: 0 14px; border-left: 2px solid var(--silver); cursor: pointer; }
 .saved input { width: 20px; height: 20px; accent-color: var(--black); }
 .end-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; }
-/* messages float under the bar, so they never push the buttons to a second line */
-.end-group p { position: fixed; z-index: 6; top: 64px; right: 16px; padding: 8px 12px; background: var(--white); border: var(--border); box-shadow: 4px 4px 0 var(--black); }
-.end-group p:empty { display: none; }
 
 .btn, select, input[type="url"] { min-height: 44px; font: inherit; color: var(--black); background: var(--white); border: var(--border); border-radius: 0; padding: 0 14px; }
 .btn, select { box-shadow: 4px 4px 0 var(--black); cursor: pointer; }
@@ -184,6 +181,6 @@ div.job > span { min-width: 4ch; text-align: right; font-variant-numeric: tabula
 .handoff[open] { display: flex; }
 .handoff pre { margin: 16px; max-height: min(420px, 55dvh); overflow: auto; padding: 12px; border: var(--border); background: var(--paper); font: 500 13px/1.5 ui-monospace, Consolas, monospace; }
 .handoff .actions { padding: 0 16px 16px; }
-.toast { position: fixed; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--ok); border: var(--border); box-shadow: 4px 4px 0 var(--black); }
+.toast { position: fixed; z-index: 30; max-width: min(420px, calc(100vw - 32px)); right: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--ok); border: var(--border); box-shadow: 4px 4px 0 var(--black); }
 .toast.failed { background: var(--bad); }
 @media (prefers-reduced-motion: reduce) { .btn.blink { animation: none; } }
