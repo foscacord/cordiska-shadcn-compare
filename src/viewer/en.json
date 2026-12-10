@@ -71,6 +71,18 @@
   "Figma non collegato: apri il file e avvia il plugin": "Figma not connected: open the file and run the plugin",
   "La tua AI si è fermata con un errore": "Your AI stopped with an error",
   "Troppo tempo: ho fermato la generazione": "It took too long: generation stopped",
-  "Claude Code ha l'accesso scaduto: apri un terminale, scrivi claude e poi /login": "Claude Code sign-in expired: open a terminal, type claude, then /login",
-  "Non trovo Claude Code: installalo e fai l'accesso": "Claude Code not found: install it and sign in"
+  "Non trovo Claude Code: installalo e fai l'accesso": "Claude Code not found: install it and sign in",
+  "Claude Code ha l'accesso scaduto: in un terminale scrivi claude auth login": "Claude Code sign-in expired: in a terminal, type claude auth login",
+  "Guida": "Guide",
+  "Una volta sola": "Only once",
+  "Ogni volta": "Every time",
+  "Installa Claude Code, poi accedi dal terminale.": "Install Claude Code, then sign in from the terminal.",
+  "Copia comando": "Copy command",
+  "Comando copiato": "Command copied",
+  "Scarica lo zip del plugin ponte e scompattalo.": "Download the bridge plugin zip and unpack it.",
+  "In Figma desktop:": "In Figma desktop:",
+  "Apri il file in Figma, avvia il plugin e lascialo aperto.": "Open the file in Figma, run the plugin and leave it open.",
+  "Tasto destro sul frame → Copy link to selection. Incollalo a sinistra.": "Right-click the frame → Copy link to selection. Paste it on the left.",
+  "Premi «Genera»: a destra compare il codice.": "Press “Generate”: the code appears on the right.",
+  "Chiudi": "Close"
 }

@@ -10,7 +10,7 @@ export default function Mockup() {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Qui va il tuo mockup</CardTitle>
-          <CardDescription>Premi «Copia prompt» e incollalo nella tua AI.</CardDescription>
+          <CardDescription>Incolla il link del frame a sinistra e premi «Genera».</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3">
           <Label htmlFor="email">Email</Label>

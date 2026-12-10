@@ -55,7 +55,7 @@ export function readEvent(line) {
   }
   if (event.type === "result") {
     if (String(event.result).includes(NOT_CONNECTED)) return { status: "error", error: "Figma non collegato: apri il file e avvia il plugin" };
-    if (event.is_error && /authenticat|\/login/i.test(event.result)) return { status: "error", error: "Claude Code ha l'accesso scaduto: apri un terminale, scrivi claude e poi /login" };
+    if (event.is_error && /authenticat|\/login/i.test(event.result)) return { status: "error", error: "Claude Code ha l'accesso scaduto: in un terminale scrivi claude auth login" };
     return event.is_error ? { status: "error", error: "La tua AI si è fermata con un errore" } : { status: "done" };
   }
   const tools = event.type === "assistant" ? (event.message?.content ?? []).filter((c) => c.type === "tool_use") : [];

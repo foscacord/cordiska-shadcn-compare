@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { ClipboardCopy, ExternalLink, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
+import { CircleHelp, ClipboardCopy, ExternalLink, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
 import config from "../../figma.config.json";
 import { FixDialog, GenerateStatus, useGenerate } from "./Generate";
+import Help from "./Help";
 import { prompts, translator, type Lang } from "./i18n";
 import logotype from "./logotype.svg";
 import Menu from "./Menu";
@@ -30,6 +31,7 @@ export default function App() {
   const [fixing, setFixing] = useState(false);
   const [saving, setSaving] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [help, setHelp] = useState(false);
   const preview = useRef<HTMLIFrameElement>(null);
   const codeWindow = useRef<HTMLElement>(null);
   const valid = FIGMA_LINK.test(url);
@@ -200,8 +202,12 @@ export default function App() {
           <button className="btn" aria-label={t("Passa all'inglese")} title={t("Passa all'inglese")} onClick={() => setLang(lang === "it" ? "en" : "it")}>
             <Languages size={18} aria-hidden /> {lang.toUpperCase()}
           </button>
+          <button className="btn icon" aria-label={t("Guida")} title={t("Guida")} onClick={() => setHelp(true)}>
+            <CircleHelp size={20} aria-hidden />
+          </button>
         </div>
       </header>
+      {help && <Help t={t} onClose={() => setHelp(false)} />}
       {fixing && (
         <FixDialog
           t={t}

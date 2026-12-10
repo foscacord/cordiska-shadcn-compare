@@ -23,9 +23,11 @@ npm run dev
 
 Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e segnala sotto **Problemi** dove Figma si discosta da shadcn/ui. Consuma l'uso del tuo piano AI. Si segue sempre shadcn/ui; da **Problemi → Risolvi differenze Figma** puoi scegliere di seguire Figma.
 
+Gli stessi passi sono nella piattaforma, sotto l'icona **?** in alto a destra.
+
 Serve, una volta sola:
 
-1. Claude Code installato e con l'accesso fatto (`claude`, poi `/login`).
+1. Claude Code installato e con l'accesso fatto (`claude auth login`).
 2. Figma desktop con il plugin [figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge/releases): **Plugins → Development → Import plugin from manifest**.
 
 Poi, ogni volta: apri il file in Figma e avvia il plugin. Si collega da solo.

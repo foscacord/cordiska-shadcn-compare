@@ -69,6 +69,17 @@ h1 img { height: 46px; width: auto; display: block; }
 .stage .full { position: absolute; z-index: 2; right: 16px; bottom: 16px; }
 /* full screen keeps the window bar and the toolbar */
 .win.max { position: fixed; inset: 0; z-index: 10; border: 0; box-shadow: none; }
+.help { position: fixed; inset: 0; margin: auto; width: min(480px, calc(100vw - 32px)); height: fit-content; max-height: calc(100dvh - 32px); overflow: auto; padding: 0; }
+.help:not([open]) { display: none; }
+.help::backdrop { background: rgb(0 0 0 / 0.5); }
+.help-body { padding: 16px 16px 0; }
+.help h3 { font-size: 14px; margin-bottom: 8px; }
+.help ol { list-style-position: inside; margin-bottom: 16px; }
+.help li { padding: 8px 0; border-top: 2px solid var(--silver); }
+.help li a { color: var(--blue); white-space: nowrap; }
+.command { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.command code { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; padding: 0 12px; border: var(--border); background: var(--paper); font: 600 14px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.help .actions { padding: 0 16px 16px; }
 .save { position: fixed; inset: 0; margin: auto; width: min(420px, calc(100vw - 32px)); height: fit-content; padding: 0; }
 .save:not([open]) { display: none; }
 .save::backdrop { background: rgb(0 0 0 / 0.5); }
