@@ -231,9 +231,12 @@ export default function App() {
         </div>
         <div className="end-group">
           <p role="status">{t(notice)}</p>
-          <small className="local-only" lang="en">only works locally</small>
           <a className="btn" href={ZIP} aria-label={t("Scarica il progetto")} title={t("Scarica il progetto")}>
-            <Download size={18} aria-hidden /> v{__VERSION__} · {new Date(__RELEASED__).toLocaleDateString(lang, { day: "numeric", month: "short" })}
+            <Download size={18} aria-hidden />
+            <span className="download">
+              v{__VERSION__} · {new Date(__RELEASED__).toLocaleDateString(lang, { day: "numeric", month: "short" })}
+              <small lang="en">only works locally</small>
+            </span>
           </a>
           <SavedMenu
             t={t}
@@ -244,10 +247,10 @@ export default function App() {
             onOpen={open}
             onAligned={(item, aligned) => mockups({ action: "aligned", id: item.id, aligned, figmaUrl: url }).catch(fail)}
           />
-          <button className={shown ? "btn ok" : "btn"} data-tour="save" disabled={!shown} onClick={askName}>
-            <Save size={18} aria-hidden /> {valid ? t("Salva") : t("Salva: manca il link Figma")}
+          <button className={shown ? "btn ok" : "btn"} data-tour="save" disabled={!shown} title={valid ? t("Salva") : t("Salva: manca il link Figma")} onClick={askName}>
+            <Save size={18} aria-hidden /> <span className="word">{valid ? t("Salva") : t("Salva: manca il link Figma")}</span>
           </button>
-          <button className="btn primary" data-tour="handoff" disabled={!shown} onClick={handOff}><Handshake size={18} aria-hidden /> {t("Fai handoff")}</button>
+          <button className="btn primary" data-tour="handoff" disabled={!shown} title={t("Fai handoff")} onClick={handOff}><Handshake size={18} aria-hidden /> <span className="word">{t("Fai handoff")}</span></button>
           <button className="btn" aria-label={t("Passa all'inglese")} title={t("Passa all'inglese")} onClick={() => setLang(lang === "it" ? "en" : "it")}>
             <Languages size={18} aria-hidden /> {lang.toUpperCase()}
           </button>
