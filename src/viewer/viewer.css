@@ -79,7 +79,7 @@ h1 img { height: 46px; width: auto; display: block; }
 .full, .btn.icon { width: 44px; padding: 0; }
 .seg button { display: inline-flex; align-items: center; justify-content: center; }
 .btn svg { flex: none; }
-.menubar .btn { gap: 6px; }
+.btn { gap: 6px; }
 .job { flex-basis: 100%; }
 .job.failed { background: var(--bad); border: var(--border); padding: 6px 10px; }
 .problems section { margin-top: 12px; }

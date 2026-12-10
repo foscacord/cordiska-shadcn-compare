@@ -1,3 +1,4 @@
+import { FolderOpen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Lang, T } from "./i18n";
 import Menu from "./Menu";
@@ -17,7 +18,7 @@ export function SavedMenu({ t, lang, items, current, onRefresh, onOpen, onAligne
   const done = items.filter((i) => i.aligned).length;
   const day = (iso: string) => new Date(iso).toLocaleDateString(lang === "en" ? "en-GB" : "it-IT", { day: "numeric", month: "short" });
   return (
-    <Menu end onOpen={onRefresh} label={items.length ? t("Salvati: {n} · {done} allineati", { n: items.length, done }) : t("Salvati: 0")}>
+    <Menu end onOpen={onRefresh} label={<><FolderOpen size={18} aria-hidden /> {items.length ? t("Salvati: {n} · {done} allineati", { n: items.length, done }) : t("Salvati: 0")}</>}>
       {items.length === 0 && <li className="soon">{t("Ancora niente: salva il primo")}</li>}
       {items.map((item) => (
         <li key={item.id} className="saved">

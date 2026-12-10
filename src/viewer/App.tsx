@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Languages, Maximize2, Minimize2, Monitor, Moon, RotateCw, Smartphone, Tablet } from "lucide-react";
+import { ClipboardCopy, ExternalLink, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
 import config from "../../figma.config.json";
 import { FixDialog, GenerateStatus, useGenerate } from "./Generate";
 import { prompts, translator, type Lang } from "./i18n";
@@ -194,9 +194,9 @@ export default function App() {
             onAligned={(item, aligned) => mockups({ action: "aligned", id: item.id, aligned, figmaUrl: url }).catch(fail)}
           />
           <button className={valid ? "btn ok" : "btn"} disabled={!valid} onClick={askName}>
-            {valid ? t("Salva") : t("Salva: manca il link Figma")}
+            <Save size={18} aria-hidden /> {valid ? t("Salva") : t("Salva: manca il link Figma")}
           </button>
-          <button className="btn" onClick={() => copy(prompts[lang](url), "Prompt copiato")}>{t("Copia prompt")}</button>
+          <button className="btn" onClick={() => copy(prompts[lang](url), "Prompt copiato")}><ClipboardCopy size={18} aria-hidden /> {t("Copia prompt")}</button>
           <button className="btn" aria-label={t("Passa all'inglese")} title={t("Passa all'inglese")} onClick={() => setLang(lang === "it" ? "en" : "it")}>
             <Languages size={18} aria-hidden /> {lang.toUpperCase()}
           </button>
@@ -225,13 +225,19 @@ export default function App() {
               value={url}
               onChange={(e) => setUrl(e.target.value.trim())}
             />
+            <button className="btn icon" aria-label={t("Copia link")} title={t("Copia link")} disabled={!valid} onClick={() => copy(url, "Link copiato")}>
+              <Link size={20} aria-hidden />
+            </button>
+            {valid && (
+              <a className="btn icon" aria-label={t("Apri")} title={t("Apri")} href={url} target="_blank" rel="noreferrer">
+                <ExternalLink size={20} aria-hidden />
+              </a>
+            )}
             {running ? (
               <button className="btn bad" onClick={() => generate.stop().catch(fail)}>{t("Ferma")}</button>
             ) : (
               <button className="btn primary" disabled={!valid} onClick={() => generate.start(url, lang).catch((e: Error) => flash(e.message))}>{t("Genera")}</button>
             )}
-            <button className="btn" disabled={!valid} onClick={() => copy(url, "Link copiato")}>{t("Copia link")}</button>
-            {valid && <a className="btn" href={url} target="_blank" rel="noreferrer">{t("Apri")}</a>}
             <GenerateStatus t={t} job={generate.job} seconds={generate.seconds} />
           </div>
           <div className="stage">
@@ -266,7 +272,7 @@ export default function App() {
               aria-expanded={showProblems}
               onClick={() => setShowProblems(!showProblems)}
             >
-              {t("Problemi: {n}", { n: issues.length })}
+              <TriangleAlert size={18} aria-hidden /> {t("Problemi: {n}", { n: issues.length })}
             </button>
           </div>
           <div className={expanded ? "stage max" : "stage"} ref={stage}>
