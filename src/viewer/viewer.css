@@ -76,6 +76,7 @@ h1 img { height: 46px; width: auto; display: block; }
 .help h3 { font-size: 14px; margin-bottom: 8px; }
 .help ol { list-style-position: inside; margin-bottom: 16px; }
 .help li { padding: 8px 0; border-top: 2px solid var(--silver); }
+.help .why { font-weight: 400; margin-top: 4px; }
 .help li a { color: var(--blue); white-space: nowrap; }
 .command { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .command code { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; padding: 0 12px; border: var(--border); background: var(--paper); font: 600 14px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }

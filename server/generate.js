@@ -63,3 +63,10 @@ export function readEvent(line) {
   if (tools.some((t) => t.name.startsWith("mcp__figma"))) return { step: "reading" };
   return null;
 }
+
+// Started from inside a Claude Code session, the server inherits that session's variables and the
+// new CLI looks for a sign-in only its host can refresh: drop them, so it uses the student's own.
+export function cleanEnv(env) {
+  if (!env.CLAUDECODE) return env;
+  return Object.fromEntries(Object.entries(env).filter(([key]) => !/^(CLAUDECODE$|CLAUDE_CODE_|CLAUDE_AGENT_|ANTHROPIC_BASE_URL$)/.test(key)));
+}

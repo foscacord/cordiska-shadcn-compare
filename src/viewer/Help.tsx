@@ -34,6 +34,7 @@ export default function Help({ t, onClose }: { t: T; onClose: () => void }) {
           </li>
           <li>
             {t("Scarica lo zip del plugin ponte e scompattalo.")} {link("https://github.com/gethopp/figma-mcp-bridge/releases/latest", "figma-mcp-bridge")}
+            <p className="why">{t("Perché non Figma CLI: col plugin la tua AI legge Figma senza eseguire comandi sul tuo computer.")}</p>
           </li>
           <li>
             {t("In Figma desktop:")} <b>Plugins → Development → Import plugin from manifest</b>

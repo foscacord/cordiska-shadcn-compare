@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { CLAUDE_ARGS, generationPrompt, parseFigmaLink, readEvent, REPORT } from "./generate.js";
+import { CLAUDE_ARGS, cleanEnv, generationPrompt, parseFigmaLink, readEvent, REPORT } from "./generate.js";
 import { jsonRoute } from "./http.js";
 import { backupMockup } from "./mockups-store.js";
 
@@ -40,7 +40,8 @@ export function generateApi(root) {
     backupMockup(root);
     job = { status: "running", step: "starting", error: "", startedAt: Date.now() };
     // on Windows `claude` can be a .cmd file, which needs cmd.exe; the arguments are constants
-    child = windows ? spawn("cmd", ["/d", "/c", "claude", ...CLAUDE_ARGS], { cwd: root }) : spawn("claude", CLAUDE_ARGS, { cwd: root });
+    const options = { cwd: root, env: cleanEnv(process.env) };
+    child = windows ? spawn("cmd", ["/d", "/c", "claude", ...CLAUDE_ARGS], options) : spawn("claude", CLAUDE_ARGS, options);
     const timer = setTimeout(() => {
       finish("error", "Troppo tempo: ho fermato la generazione");
       kill();

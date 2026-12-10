@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { CLAUDE_ARGS, generationPrompt, parseFigmaLink, readEvent } from "../server/generate.js";
+import { CLAUDE_ARGS, cleanEnv, generationPrompt, parseFigmaLink, readEvent } from "../server/generate.js";
 
 test("accepts only a Figma frame link", () => {
   assert.equal(parseFigmaLink("https://www.figma.com/design/abc123/Kit?node-id=12-34").nodeId, "12:34");
@@ -46,4 +46,10 @@ test("every viewer string and server message has an English version", () => {
   const server = [...read("server").matchAll(/(?:new Error\(|error: |missing = |finish\("error", )"([^"]+)"/g)];
   const missing = [...viewer, ...server].map((m) => m[1]).filter((key) => !(key in en));
   assert.deepEqual(missing, []);
+});
+
+test("a host session's variables do not reach the AI", () => {
+  const own = { ANTHROPIC_API_KEY: "x", CLAUDE_CODE_USE_BEDROCK: "1" };
+  assert.deepEqual(cleanEnv(own), own);
+  assert.deepEqual(Object.keys(cleanEnv({ CLAUDECODE: "1", CLAUDE_CODE_SESSION_ID: "a", ANTHROPIC_BASE_URL: "u", PATH: "p" })), ["PATH"]);
 });

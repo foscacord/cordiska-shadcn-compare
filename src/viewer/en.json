@@ -84,5 +84,6 @@
   "Apri il file in Figma, avvia il plugin e lascialo aperto.": "Open the file in Figma, run the plugin and leave it open.",
   "Tasto destro sul frame → Copy link to selection. Incollalo a sinistra.": "Right-click the frame → Copy link to selection. Paste it on the left.",
   "Premi «Genera»: a destra compare il codice.": "Press “Generate”: the code appears on the right.",
-  "Chiudi": "Close"
+  "Chiudi": "Close",
+  "Perché non Figma CLI: col plugin la tua AI legge Figma senza eseguire comandi sul tuo computer.": "Why not Figma CLI: with the plugin your AI reads Figma without running commands on your computer."
 }

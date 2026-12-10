@@ -30,6 +30,8 @@ Serve, una volta sola:
 1. Claude Code installato e con l'accesso fatto (`claude auth login`).
 2. Figma desktop con il plugin [figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge/releases): **Plugins → Development → Import plugin from manifest**.
 
+Perché il plugin e non [Figma CLI](https://github.com/silships/figma-cli): Genera lascia alla tua AI solo leggere Figma e scrivere il mockup. Figma CLI si usa a comandi, quindi andrebbe permesso all'AI di eseguirne sul tuo computer.
+
 Poi, ogni volta: apri il file in Figma e avvia il plugin. Si collega da solo.
 
 L'AI può scrivere solo in `src/mockup/` e non può eseguire comandi (`server/claude-settings.json`). Il codice di prima resta in `saved/.backup/`.
