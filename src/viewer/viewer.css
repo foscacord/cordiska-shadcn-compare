@@ -76,7 +76,8 @@ h1 img { height: 46px; width: auto; display: block; }
 .save label { display: grid; gap: 6px; }
 .save input { min-height: 44px; font: inherit; border: var(--border); padding: 0 12px; }
 .save p:empty { display: none; }
-.full { width: 44px; padding: 0; }
+.full, .btn.icon { width: 44px; padding: 0; }
+.seg button { display: inline-flex; align-items: center; justify-content: center; }
 .btn svg { flex: none; }
 .menubar .btn { gap: 6px; }
 .job { flex-basis: 100%; }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Languages, Maximize2, Minimize2 } from "lucide-react";
+import { Languages, Maximize2, Minimize2, Monitor, Moon, RotateCw, Smartphone, Tablet } from "lucide-react";
 import config from "../../figma.config.json";
 import { FixDialog, GenerateStatus, useGenerate } from "./Generate";
 import { prompts, translator, type Lang } from "./i18n";
@@ -8,9 +8,9 @@ import Menu from "./Menu";
 import { SaveDialog, SavedMenu, type SavedItem, type SavedState } from "./Saved";
 
 const WIDTHS = [
-  { label: "375", value: "375px" },
-  { label: "768", value: "768px" },
-  { label: "Pieno", value: "100%" }, // translated when shown
+  { label: "Telefono (375)", value: "375px", Icon: Smartphone },
+  { label: "Tablet (768)", value: "768px", Icon: Tablet },
+  { label: "Computer (pieno)", value: "100%", Icon: Monitor },
 ];
 const FIGMA_LINK = /^https:\/\/(www\.)?figma\.com\/(design|file|proto)\//;
 
@@ -250,11 +250,17 @@ export default function App() {
           <div className="toolbar">
             <div className="seg" role="group" aria-label={t("Larghezza anteprima")}>
               {WIDTHS.map((w) => (
-                <button key={w.value} aria-pressed={width === w.value} onClick={() => setWidth(w.value)}>{t(w.label)}</button>
+                <button key={w.value} aria-label={t(w.label)} title={t(w.label)} aria-pressed={width === w.value} onClick={() => setWidth(w.value)}>
+                  <w.Icon size={20} aria-hidden />
+                </button>
               ))}
             </div>
-            <button className="btn" aria-pressed={dark} onClick={() => setDark(!dark)}>{t("Scuro")}</button>
-            <button className="btn" onClick={() => preview.current?.contentWindow?.location.reload()}>{t("Ricarica")}</button>
+            <button className="btn icon" aria-label={t("Scuro")} title={t("Scuro")} aria-pressed={dark} onClick={() => setDark(!dark)}>
+              <Moon size={20} aria-hidden />
+            </button>
+            <button className="btn icon" aria-label={t("Ricarica")} title={t("Ricarica")} onClick={() => preview.current?.contentWindow?.location.reload()}>
+              <RotateCw size={20} aria-hidden />
+            </button>
             <button
               className={`btn status ${issues.length ? "bad" : "ok"}`}
               aria-expanded={showProblems}

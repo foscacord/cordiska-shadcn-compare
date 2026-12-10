@@ -42,7 +42,7 @@ test("reads progress and the not-connected answer", () => {
 test("every viewer string and server message has an English version", () => {
   const en = JSON.parse(readFileSync("src/viewer/en.json", "utf8"));
   const read = (dir) => readdirSync(dir).filter((f) => /\.(tsx|js)$/.test(f)).map((f) => readFileSync(`${dir}/${f}`, "utf8")).join("\n");
-  const viewer = [...read("src/viewer").matchAll(/\b(?:t|flash)\("((?:[^"\\]|\\.)+)"/g)];
+  const viewer = [...read("src/viewer").matchAll(/(?:\b(?:t|flash)\(|label: )"((?:[^"\\]|\\.)+)"/g)];
   const server = [...read("server").matchAll(/(?:new Error\(|error: |missing = |finish\("error", )"([^"]+)"/g)];
   const missing = [...viewer, ...server].map((m) => m[1]).filter((key) => !(key in en));
   assert.deepEqual(missing, []);
