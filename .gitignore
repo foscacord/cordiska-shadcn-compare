@@ -4,3 +4,8 @@ designs/.active
 saved/
 src/mockup/figma-report.json
 .env*
+
+# i design caricati con "Carica .md" restano sul computer
+designs/*
+!designs/cordiska.md
+!designs/shadcn-default.md
