@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import Mockup from "@/mockup/Mockup";
 import "@/index.css";
 import "@/design-theme.css";
@@ -20,7 +20,9 @@ window.addEventListener("message", (e) => {
   if (e.origin === location.origin && e.data?.type === "theme") applyTheme(e.data.dark);
 });
 
-createRoot(document.getElementById("root")!).render(
+// a hot reload can run this module again: reuse the same React root
+const el = document.getElementById("root") as HTMLElement & { _root?: Root };
+(el._root ??= createRoot(el)).render(
   <Boundary>
     <Mockup />
   </Boundary>,
