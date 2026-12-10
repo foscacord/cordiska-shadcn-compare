@@ -231,6 +231,7 @@ export default function App() {
         </div>
         <div className="end-group">
           <p role="status">{t(notice)}</p>
+          <small className="local-only" lang="en">only works locally</small>
           <a className="btn" href={ZIP} aria-label={t("Scarica il progetto")} title={t("Scarica il progetto")}>
             <Download size={18} aria-hidden /> v{__VERSION__} · {new Date(__RELEASED__).toLocaleDateString(lang, { day: "numeric", month: "short" })}
           </a>
