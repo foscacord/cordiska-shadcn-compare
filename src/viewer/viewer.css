@@ -67,8 +67,8 @@ h1 img { height: 46px; width: auto; display: block; }
 
 .stage { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; background: var(--silver); overflow: auto; }
 .stage .full { position: absolute; z-index: 2; right: 16px; bottom: 16px; }
-.stage.max { position: fixed; inset: 0; z-index: 10; }
-.stage.max .full { right: 24px; bottom: 24px; }
+/* full screen keeps the window bar and the toolbar */
+.win.max { position: fixed; inset: 0; z-index: 10; border: 0; box-shadow: none; }
 .save { position: fixed; inset: 0; margin: auto; width: min(420px, calc(100vw - 32px)); height: fit-content; padding: 0; }
 .save:not([open]) { display: none; }
 .save::backdrop { background: rgb(0 0 0 / 0.5); }

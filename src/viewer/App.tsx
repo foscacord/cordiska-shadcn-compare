@@ -31,7 +31,7 @@ export default function App() {
   const [saving, setSaving] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const preview = useRef<HTMLIFrameElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
+  const codeWindow = useRef<HTMLElement>(null);
   const valid = FIGMA_LINK.test(url);
 
   useEffect(() => localStorage.setItem("figmaUrl", url), [url]);
@@ -140,7 +140,7 @@ export default function App() {
   // fills the window right away; real fullscreen on top where the browser grants it
   function toggleFullscreen() {
     setExpanded(!expanded);
-    if (!expanded) stage.current?.requestFullscreen().catch(() => {});
+    if (!expanded) codeWindow.current?.requestFullscreen().catch(() => {});
     else if (document.fullscreenElement) document.exitFullscreen();
   }
 
@@ -251,7 +251,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="win" aria-label={t("Codice")}>
+        <section className={expanded ? "win max" : "win"} aria-label={t("Codice")} ref={codeWindow}>
           <div className="win-bar"><h2>{t("Codice")}</h2></div>
           <div className="toolbar">
             <div className="seg" role="group" aria-label={t("Larghezza anteprima")}>
@@ -275,7 +275,7 @@ export default function App() {
               <TriangleAlert size={18} aria-hidden /> {t("Problemi: {n}", { n: issues.length })}
             </button>
           </div>
-          <div className={expanded ? "stage max" : "stage"} ref={stage}>
+          <div className="stage">
             <iframe ref={preview} title={t("Il tuo codice")} src="/preview.html" style={{ width }} onLoad={sendTheme} />
             {showProblems && (
               <div className="problems">
