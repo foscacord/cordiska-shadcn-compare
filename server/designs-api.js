@@ -13,7 +13,11 @@ export function designsApi(root) {
     mkdirSync(dir, { recursive: true });
     return readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)).sort();
   };
-  const active = () => (existsSync(stateFile) ? readFileSync(stateFile, "utf8").trim() : "shadcn-default");
+  // a design that was removed or renamed falls back to the default
+  const active = () => {
+    const name = existsSync(stateFile) ? readFileSync(stateFile, "utf8").trim() : "";
+    return list().includes(name) ? name : "shadcn-default";
+  };
   const activate = (name) => {
     const markdown = readFileSync(join(dir, `${name}.md`), "utf8");
     writeFileSync(join(root, "DESIGN.md"), markdown);

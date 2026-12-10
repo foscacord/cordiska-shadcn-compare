@@ -22,7 +22,9 @@ npm run dev
 ## Design
 
 Dal menu **Design** scegli il tema; **Carica .md** ne aggiunge uno tuo. Resta salvato in `designs/` e viene copiato in `DESIGN.md`, che l'AI legge.
-Per cambiare i colori dell'anteprima, il file deve avere un blocco ```` ```css ```` con variabili shadcn in `:root` (e `.dark`): vedi `designs/cordiska.md`.
+Per cambiare i colori dell'anteprima, il file deve avere un blocco ```` ```css ```` con variabili shadcn in `:root` (e `.dark`): vedi `designs/repubblica.md` (formato Google Stitch; analisi didattica, non affiliata a Repubblica). I font del tema si impostano con `--app-font` e `--app-font-heading`.
+
+Il menu **Kit UI Figma** si modifica in `figma.config.json`.
 
 ## Per chi insegna
 

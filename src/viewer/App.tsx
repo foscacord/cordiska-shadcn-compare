@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import config from "../../figma.config.json";
 import logo from "./logo.svg";
+import logotype from "./logotype.svg";
 
 const WIDTHS = [
   { label: "375", value: "375px" },
@@ -86,7 +87,18 @@ export default function App() {
   return (
     <div className="shell">
       <header className="menubar">
-        <h1><img src={logo} alt="" />by Cordiska</h1>
+        <h1><img src={logo} alt="" /><img className="wordmark" src={logotype} alt="by Cordiska" /></h1>
+        <details className="kits" onKeyDown={(e) => e.key === "Escape" && (e.currentTarget.open = false)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && (e.currentTarget.open = false)}>
+          <summary className="btn">Kit UI Figma ▾</summary>
+          <ul>
+            {config.kits.map((k) => (
+              <li key={k.url}>
+                <a href={k.url} target="_blank" rel="noreferrer">{k.name}<span>Apri su Figma ↗</span></a>
+              </li>
+            ))}
+            <li className="soon">Altri kit<span>Coming soon</span></li>
+          </ul>
+        </details>
         <label className="pick">
           <span>Design</span>
           <select value={active} onChange={(e) => api({ name: e.target.value }).catch(fail)}>

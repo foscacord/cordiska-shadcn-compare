@@ -1,3 +1,4 @@
 {
-  "figmaUrl": ""
+  "figmaUrl": "",
+  "kits": [{ "name": "shadcn/ui", "url": "https://www.figma.com/community/file/1342715840824755935" }]
 }

@@ -20,6 +20,16 @@ body { font: 600 14px/1.4 var(--f-text); color: var(--black); }
 h1, h2 { font-family: var(--f-display); font-weight: 400; }
 h1 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
 h1 img { height: 40px; width: auto; display: block; }
+h1 img.wordmark { height: 46px; }
+.kits { position: relative; }
+.kits summary { list-style: none; }
+.kits summary::-webkit-details-marker { display: none; }
+.kits ul { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; min-width: 260px; list-style: none; background: var(--white); border: var(--border); box-shadow: 6px 6px 0 var(--black); }
+.kits li + li { border-top: 2px solid var(--silver); }
+.kits a, .kits .soon { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 14px; color: var(--black); text-decoration: none; white-space: nowrap; }
+.kits a:hover { background: var(--ice); }
+.kits .soon { color: #5a5a63; background: var(--paper); }
+.kits span { font-size: 12px; }
 .pick { display: flex; align-items: center; gap: 8px; }
 .notice { margin-left: auto; }
 
