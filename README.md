@@ -1,0 +1,33 @@
+# Cordiska · Figma vs codice
+
+Visualizzatore a schermo intero per la masterclass: a sinistra il mockup Figma, a destra il tuo codice shadcn/ui in tempo reale.
+
+## Avvio
+
+Serve [Node.js](https://nodejs.org) 20.19 o più recente.
+
+```
+git clone https://github.com/foscacord/cordiska-shadcn-compare.git
+cd cordiska-shadcn-compare
+npm install
+npm run dev
+```
+
+## Uso
+
+1. In Figma: tasto destro sul frame → **Copy link to selection**. Incollalo a sinistra.
+2. Premi **Copia prompt** e incollalo nella tua AI (Claude Code, Cursor, Codex…), aperta in questa cartella.
+3. Il codice appare a destra mentre l'AI scrive. **Problemi** raccoglie gli errori da rimandarle.
+
+## Design
+
+Dal menu **Design** scegli il tema; **Carica .md** ne aggiunge uno tuo. Resta salvato in `designs/` e viene copiato in `DESIGN.md`, che l'AI legge.
+Per cambiare i colori dell'anteprima, il file deve avere un blocco ```` ```css ```` con variabili shadcn in `:root` (e `.dark`): vedi `designs/cordiska.md`.
+
+## Per chi insegna
+
+Il link del file Figma da mostrare all'apertura va in `figma.config.json`.
+
+Il visualizzatore gira solo in locale (`npm run dev`): è il server di sviluppo che salva i design.
+
+Licenza MIT.

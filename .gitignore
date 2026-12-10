@@ -1,0 +1,4 @@
+node_modules
+dist
+designs/.active
+.env*
