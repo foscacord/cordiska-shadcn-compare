@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { CircleHelp, ClipboardCopy, ExternalLink, Languages, Link, Maximize2, Minimize2, Monitor, Moon, RotateCw, Save, Smartphone, Tablet, TriangleAlert } from "lucide-react";
 import config from "../../figma.config.json";
-import { FixDialog, GenerateStatus, useGenerate } from "./Generate";
+import { GenerateStatus, useGenerate } from "./Generate";
 import Help from "./Help";
 import { prompts, translator, type Lang } from "./i18n";
 import logotype from "./logotype.svg";
@@ -28,7 +28,6 @@ export default function App() {
   const [dark, setDark] = useState(false);
   const [saved, setSaved] = useState<SavedItem[]>([]);
   const [current, setCurrent] = useState(() => localStorage.getItem("savedId") ?? "");
-  const [fixing, setFixing] = useState(false);
   const [saving, setSaving] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [help, setHelp] = useState(false);
@@ -208,16 +207,6 @@ export default function App() {
         </div>
       </header>
       {help && <Help t={t} onClose={() => setHelp(false)} />}
-      {fixing && (
-        <FixDialog
-          t={t}
-          onClose={() => setFixing(false)}
-          onChoose={(follow) => {
-            setFixing(false);
-            generate.start(url, lang, follow).catch((e: Error) => flash(e.message));
-          }}
-        />
-      )}
       {saving !== null && <SaveDialog t={t} initial={saving} items={saved} onSave={save} onClose={() => setSaving(null)} />}
 
       <main className="split">
@@ -291,9 +280,6 @@ export default function App() {
                       <button className="btn" onClick={() => copy(`${t("Risolvi questi errori:")}\n${problems.join("\n")}`, "Errori copiati")}>
                         {t("Copia per l'AI")}
                       </button>
-                    )}
-                    {generate.job.issues.length > 0 && (
-                      <button className="btn primary" disabled={!valid || running} onClick={() => setFixing(true)}>{t("Rigenera il codice")}</button>
                     )}
                     {[{ title: t("Codice"), list: problems }, { title: t("Differenze con Figma (non sono errori)"), list: generate.job.issues }].map((group) =>
                       group.list.length > 0 && (

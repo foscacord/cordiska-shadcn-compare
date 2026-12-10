@@ -19,10 +19,8 @@ test("the link never reaches the command line", () => {
   assert.ok(CLAUDE_ARGS.every((a) => !a.includes("figma.com") && !a.includes(" ")));
 });
 
-test("shadcn wins unless Figma is explicitly chosen", () => {
-  const frame = parseFigmaLink("https://figma.com/design/abc/x?node-id=1-2");
-  for (const follow of [undefined, "boh"]) assert.match(generationPrompt(frame, "it", follow), /follow shadcn/);
-  assert.match(generationPrompt(frame, "it", "figma"), /FOLLOW FIGMA/);
+test("shadcn wins over what Figma draws differently", () => {
+  assert.match(generationPrompt(parseFigmaLink("https://figma.com/design/abc/x?node-id=1-2"), "it"), /follow shadcn/);
 });
 
 test("the AI cannot run commands or edit outside the mockup", () => {

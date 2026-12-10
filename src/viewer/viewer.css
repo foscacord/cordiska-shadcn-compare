@@ -76,6 +76,7 @@ h1 img { height: 46px; width: auto; display: block; }
 .help h3 { font-size: 14px; margin-bottom: 8px; }
 .help ol { list-style-position: inside; margin-bottom: 16px; }
 .help li { padding: 8px 0; border-top: 2px solid var(--silver); }
+.help-body > .command { margin: 0; }
 .help-body > .why { margin-bottom: 16px; }
 .help .why { font-weight: 400; margin-top: 4px; }
 .help li a { color: var(--blue); white-space: nowrap; }

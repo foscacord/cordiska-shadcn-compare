@@ -24,10 +24,8 @@ export function parseFigmaLink(url) {
   return { url: text, nodeId: node.replace("-", ":") };
 }
 
-export function generationPrompt({ url, nodeId }, lang, follow) {
-  const rule = follow === "figma"
-    ? "The student chose FOLLOW FIGMA: where the frame departs from shadcn/ui, reproduce Figma's values on top of shadcn components (arbitrary Tailwind values are fine here)."
-    : "Where the frame departs from shadcn/ui, follow shadcn/ui (components, variants, spacing and radius scale) and keep the layout of Figma.";
+export function generationPrompt({ url, nodeId }, lang) {
+  const rule = "Where the frame departs from shadcn/ui, follow shadcn/ui (components, variants, spacing and radius scale) and keep the layout of Figma.";
   const language = lang === "en" ? "English" : "Italian";
   return `Rebuild one Figma frame as code in this project.
 

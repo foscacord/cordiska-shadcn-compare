@@ -10,3 +10,7 @@ Obiettivo: ricreare un frame Figma in codice, identico.
 - Non toccare `src/viewer/`, `server/`, `saved/`, `src/design-theme.css` (è generato).
 - Testi e dati: solo quelli presenti nel frame, non inventarne.
 - Alla fine controlla il visualizzatore: «Problemi: 0», larghezze 375 / 768 / pieno, chiaro e scuro.
+
+## Installazione
+
+Se ti chiedono di installare il progetto, segui «Per la tua AI» nel README, passo per passo.

@@ -19,22 +19,27 @@ npm run dev
 2. Premi **Copia prompt** e incollalo nella tua AI (Claude Code, Cursor, Codex…), aperta in questa cartella.
 3. Il codice appare a destra mentre l'AI scrive. **Problemi** raccoglie gli errori da rimandarle.
 
+## Per la tua AI
+
+Incolla alla tua AI, aperta nella cartella del progetto: «Leggi il README, sezione Per la tua AI, e fai l'installazione».
+
+Istruzioni per l'AI: esegui i passi in ordine, tutti dalla cartella che contiene `package.json` (mai dalla cartella utente). Fermati e chiedi alla persona solo dove è scritto.
+
+1. Controlla `node --version`: serve 20.19 o più recente. Se manca, chiedi di installarlo da [nodejs.org](https://nodejs.org).
+2. Se il progetto non c'è: `git clone https://github.com/foscacord/cordiska-shadcn-compare.git`, poi entra nella cartella.
+3. `npm install`
+4. `npx shadcn@latest add --all` aggiunge tutti i componenti. Non lanciare `shadcn init`: è già configurato. La libreria è **Radix UI** (se la chiede). Se chiede di sovrascrivere un file, rispondi no.
+5. `claude auth status`: se `loggedIn` è `false`, chiedi alla persona di lanciare `claude auth login` e di accedere dal browser. Non chiederle password o codici. Se `claude` non c'è, serve [Claude Code](https://claude.com/claude-code).
+6. Plugin ponte: chiedi il permesso di scaricare lo zip dalle [release di figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge/releases/latest) e scompattalo. L'importazione la fa la persona in Figma desktop: **Plugins → Development → Import plugin from manifest**, scegliendo il `manifest.json`.
+7. `npm run dev`, poi apri l'indirizzo che stampa.
+
 ## Genera
 
-Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e segnala sotto **Problemi** dove Figma si discosta da shadcn/ui. Consuma l'uso del tuo piano AI. Si segue sempre shadcn/ui; da **Problemi → Risolvi differenze Figma** puoi scegliere di seguire Figma.
+Incolla il link di un frame (**Copy link to selection**) e premi **Genera**: la tua CLI [Claude Code](https://claude.com/claude-code) legge il frame, scrive il codice e sotto **Problemi** elenca dove Figma si discosta da shadcn/ui (non sono errori). Il file Figma non viene modificato. Consuma l'uso del tuo piano AI.
 
-shadcn è già nel progetto. Per tutti i componenti, nella cartella: `npx shadcn@latest add --all` (se chiede la libreria: **Radix UI**; se chiede di sovrascrivere: no).
+Ogni volta: apri il file in Figma e avvia il plugin. Si collega da solo.
 
-Gli stessi passi sono nella piattaforma, sotto l'icona **?** in alto a destra.
-
-Serve, una volta sola:
-
-1. Claude Code installato e con l'accesso fatto (`claude auth login`).
-2. Figma desktop con il plugin [figma-mcp-bridge](https://github.com/gethopp/figma-mcp-bridge/releases): **Plugins → Development → Import plugin from manifest**.
-
-Perché il plugin e non [Figma CLI](https://github.com/silships/figma-cli): Genera lascia alla tua AI solo leggere Figma e scrivere il mockup. Figma CLI si usa a comandi, quindi andrebbe permesso all'AI di eseguirne sul tuo computer.
-
-Poi, ogni volta: apri il file in Figma e avvia il plugin. Si collega da solo.
+**Perché il plugin ponte e non [Figma CLI](https://github.com/silships/figma-cli):** Genera lascia alla tua AI solo leggere Figma e scrivere il mockup. Figma CLI si usa a comandi, quindi andrebbe permesso all'AI di eseguirne sul tuo computer.
 
 L'AI può scrivere solo in `src/mockup/` e non può eseguire comandi (`server/claude-settings.json`). Il codice di prima resta in `saved/.backup/`.
 
